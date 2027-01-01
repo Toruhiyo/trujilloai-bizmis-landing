@@ -72,8 +72,9 @@ clock); a short probe clip is how an effect gets approved.
   `npx vite build`, copy `dist/avatar-widget.js`, `avatar-widget-style.css` and `assets/models/avatar-animations.glb`.
 - **The hoodie** (`public/promo/avatars/hoodie.glb`): the published 2.0 garment with a hood that shows from the front, its
   edges crossed, and cords out of their eyelets; the film's widget gets it instead of the CDN's (`film-engine.js`,
-  `promoFetch`). Made by `film/avatars/hoodie/` (`build.py` models it, `pack.py` joins it with weights and shade; then
-  `gltf-transform prune --keep-attributes true` and `meshopt --level high`). Goes on every character.
+  `promoFetch`). Made by `film/avatars/hoodie/make.sh`: `build.py` lays the hood as one strip of cloth (seam, hem,
+  one tip over the other) and sinks the old collar, `pack.py` joins it with weights and shade; `zoom.sh` shows it close. After
+  a change, re-record who wears it in the reveal (`capture-reveal-gestures.sh`: Will and Echo). Goes on every character.
 - **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-gestures.sh`, then `reveal-gestures-matte.py` (every film frame of each gesture). Styles for the clerk: `probe-reveal-looks.py`, `?revealAvatar=`, `?revealLook=<json>`.
 
 ## Releasing a cut (vNN)
