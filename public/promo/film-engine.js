@@ -2348,9 +2348,79 @@
     UPPERBODY_Top: BIZMIS_ORANGE,
     HEAD_Hat: BIZMIS_ORANGE,
   };
+  // Gen 2.0 avatars (2027-01-01): each character's own look, as the admin app dresses it (trujilloai-bizmis-shopify-app
+  // app/data/avatarLooks.ts DEFAULT_LOOKS + GARMENTS). 'shop' is the store's colour (UPPERBODY_Top): the widget paints it.
+  const PROMO_GEN2_MODELS = 'https://cdn.bizmis.ai/common/avatars/v2/models/';
+  const PROMO_GEN2_WHITE = '#F7F6F4';
+  const PROMO_GEN2_GARMENTS = {
+    jumper: { UPPERBODY_Shirt: 'shop' },
+    hoodie: { UPPERBODY_Shirt: 'shop', UPPERBODY_Cords: PROMO_GEN2_WHITE },
+    polo: { UPPERBODY_Shirt: 'shop', UPPERBODY_Shirt_Collar: 'shop' },
+    raglan: { UPPERBODY_Shirt: 'shop', UPPERBODY_Tee: PROMO_GEN2_WHITE },
+    tunic: { UPPERBODY_Shirt: 'shop', UPPERBODY_Trim: PROMO_GEN2_WHITE },
+    apron: { UPPERBODY_Shirt: 'shop', UPPERBODY_Tee: PROMO_GEN2_WHITE },
+    bomber: { UPPERBODY_Jacket: '#262627', UPPERBODY_Shirt: 'shop' },
+    shirt: { UPPERBODY_Shirt: 'shop' },
+    'shirt-tie': { UPPERBODY_Shirt: 'shop', UPPERBODY_Linen: PROMO_GEN2_WHITE },
+    vest: { UPPERBODY_Shirt: 'shop', UPPERBODY_Linen: PROMO_GEN2_WHITE },
+    blazer: { UPPERBODY_Jacket: '#262627', UPPERBODY_Shirt: 'shop' },
+    cardigan: { UPPERBODY_Shirt: 'shop', UPPERBODY_Tee: PROMO_GEN2_WHITE },
+    turtleneck: { UPPERBODY_Shirt: 'shop' },
+  };
+  const PROMO_GEN2_LOOKS = {
+    will: { clothes: 'hoodie', accessories: ['stud-one'], smile: 'teeth' },
+    yusuke: { clothes: 'bomber', accessories: ['glasses-square', 'hoop-and-stud'] },
+    amber: { clothes: 'cardigan', accessories: ['glasses-round'], colors: { UPPERBODY_Shirt: '#F4F0EA', UPPERBODY_Tee: 'shop' } },
+    echo: { clothes: 'hoodie', accessories: ['headphones-neck'], colors: { UPPERBODY_Shirt: '#454547', UPPERBODY_Cords: 'shop' } },
+    kiran: { clothes: 'blazer', accessories: ['studs-gold'], colors: { UPPERBODY_Jacket: '#F1ECE4' } },
+    luca: { clothes: 'tunic', colors: { UPPERBODY_Shirt: PROMO_GEN2_WHITE, UPPERBODY_Trim: 'shop' } },
+    teo: { clothes: 'polo' },
+    yue: { clothes: 'raglan' },
+    marc: { clothes: 'shirt-tie', accessories: ['glasses-half'] },
+    zuri: { clothes: 'bomber', accessories: ['hoops-gold'], colors: { UPPERBODY_Jacket: 'shop', UPPERBODY_Shirt: PROMO_GEN2_WHITE } },
+    omar: { clothes: 'apron' },
+    victor: { clothes: 'turtleneck', accessories: ['studs-silver'], colors: { UPPERBODY_Shirt: '#454547' }, headColors: { HEAD_Hair: '#EFE3C8' } },
+    matt: { clothes: 'vest' },
+    leila: { clothes: 'cardigan', accessories: ['hoops-gold'] },
+    carmen: { clothes: 'blazer', accessories: ['glasses-gold', 'studs-gold'] },
+  };
+  // A character in its own look, in a store's colour: the widget's init / setAppearance fields (the admin's widgetLook)
+  function promoGen2Look(id, storeColor, over = {}) {
+    const own = PROMO_GEN2_LOOKS[id] || { clothes: 'jumper' };
+    const clothes = over.clothes || own.clothes;
+    const parts = PROMO_GEN2_GARMENTS[clothes] || PROMO_GEN2_GARMENTS.jumper;
+    const colors = {};
+    Object.keys(parts).forEach((mesh) => { colors[mesh] = over.colors?.[mesh] || (clothes === own.clothes && own.colors?.[mesh]) || parts[mesh]; });
+    return {
+      avatarModelUrl: `${PROMO_GEN2_MODELS}${id}.glb?v=1`,
+      avatarMeshColors: Object.assign({ UPPERBODY_Top: storeColor, HEAD_Hat: storeColor, LOWERBODY_Pants: '#1F2A37' }, own.headColors || {}, colors),
+      clothes: clothes === 'jumper' ? null : clothes,
+      accessories: over.accessories || own.accessories || [],
+      restingMouth: over.smile || own.smile || 'closed',
+      skinColor: over.skin || null,
+      hairColor: over.hair || null,
+      eyeColor: over.eyes || null,
+    };
+  }
+  // the reveal's clerk (Oriol 2027-01-01: chosen from a carousel of characters; ?revealAvatar=<id> for probes)
+  const PROMO_REVEAL_AVATAR = (new URLSearchParams(window.location.search).get('revealAvatar') || 'yusuke').trim().toLowerCase();
+  // probe tool: ?bustCapture=<css colour> leaves only the clerk on that colour (the reveal carousel's stills are matted
+  // from a white and a black pass)
+  const PROMO_BUST_CAPTURE = new URLSearchParams(window.location.search).get('bustCapture');
+  if (PROMO_BUST_CAPTURE) {
+    const style = document.createElement('style');
+    style.textContent = `html:not(#x#x#x),body:not(#x#x#x){background:${PROMO_BUST_CAPTURE} !important;background-image:none !important}body:not(#x#x#x) *:not(#x#x#x){visibility:hidden !important}body:not(#x#x#x) #bizmis-avatar-embed canvas:not(#x#x#x#x){visibility:visible !important}${new URLSearchParams(window.location.search).has('bustBox') ? 'body:not(#x#x#x) #bizmis-avatar-embed canvas:not(#x#x#x#x){background:#f00 !important}' : ''}`;
+    document.head.appendChild(style);
+    window.__promoBustBox = () => {
+      const canvas = [...document.querySelectorAll('#bizmis-avatar-embed canvas')].find((node) => node.getBoundingClientRect().width > 100);
+      const r = canvas?.getBoundingClientRect();
+      return r ? { x: r.left, y: r.top, w: r.width, h: r.height } : null;
+    };
+  }
   const PROMO_BIZMIS_STAMP_SCALE = 0.9;
   const PROMO_BIZMIS_STAMP_OFFSET_X = 0;   // the v2 wordmark has symmetric padding (-0.022 compensated the old mark+wordmark)
-  const PROMO_BIZMIS_AVATAR_MODEL_URL = 'https://cdn.bizmis.ai/common/avatars/models/yusuke.glb';
+  const PROMO_BIZMIS_LOOK = promoGen2Look(PROMO_REVEAL_AVATAR, BIZMIS_ORANGE);
+  const PROMO_BIZMIS_AVATAR_MODEL_URL = PROMO_BIZMIS_LOOK.avatarModelUrl;
   const PROMO_WIDGET_REMOUNT_MS = 280;
   const PROMO_WIDGET_FADE_MS = 480;
   const PROMO_COVER_HOLD_MS = 600;
@@ -2382,9 +2452,9 @@
       if (!isOpening()) return next;
       const stamp = solidStampUrl
         || document.documentElement.getAttribute('data-promo-bizmis-stamp');
-      return Object.assign({}, next, {
+      return Object.assign({}, next, PROMO_BIZMIS_LOOK, {
         avatarModelUrl: PROMO_BIZMIS_AVATAR_MODEL_URL,
-        avatarMeshColors: Object.assign({}, next.avatarMeshColors || {}, PROMO_BIZMIS_MESH_COLORS),
+        avatarMeshColors: Object.assign({}, next.avatarMeshColors || {}, PROMO_BIZMIS_LOOK.avatarMeshColors),
         shirtStampUrl: stamp || next.shirtStampUrl,
         shirtStampScale: PROMO_BIZMIS_STAMP_SCALE,
         shirtStampOffsetX: PROMO_BIZMIS_STAMP_OFFSET_X,
@@ -2489,6 +2559,13 @@
       api.setAppearance({
         avatarModelUrl: look.model || null,
         avatarMeshColors: look.meshColors || {},
+        // Gen 2.0: the store's own look (its live settings, copied into film-markup.html)
+        clothes: look.clothes || null,
+        accessories: look.accessories || [],
+        restingMouth: look.restingMouth || 'closed',
+        skinColor: look.skinColor || null,
+        hairColor: look.hairColor || null,
+        eyeColor: look.eyeColor || null,
         shirtStampUrl: look.stamp ? (whiteStampFor(look.stamp) || null) : null,
         shirtStampScale: scale,
         shirtStampOffsetX: typeof look.stampOffsetX === 'number' ? look.stampOffsetX : 0,
