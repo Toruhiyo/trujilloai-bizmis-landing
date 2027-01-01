@@ -66,6 +66,12 @@ clock); a short probe clip is how an effect gets approved.
   `PROMO_USECASES=film/scripts/store-reel-v36.json PROMO_OUT_DIR=<takes dir> PROMO_STORE_SLUG=<slug> node film/scripts/record-store-usecases.mjs`,
   then cut the take into the hero's exact window and keep the hero's original voice track.
 
+- **The film's widget** (`public/promo/widget-local/`): a build of trujilloai-bizmis-widget `origin/main` (6b5ced9,
+  2027-01-01) with `film/widget-local.patch` on it: the avatar never drops its resolution when it measures a slow
+  machine, which an export always is. To refresh: worktree off the widget's main, `git apply` the patch, `npm ci`,
+  `npx vite build`, copy `dist/avatar-widget.js`, `avatar-widget-style.css` and `assets/models/avatar-animations.glb`.
+- **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-cast.sh`, then `reveal-cast-matte.py`.
+
 ## Releasing a cut (vNN)
 
 ```

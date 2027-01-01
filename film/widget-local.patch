@@ -1,0 +1,20 @@
+diff --git a/src/utils/avatarQualityStore.ts b/src/utils/avatarQualityStore.ts
+index f39ac00..e114849 100644
+--- a/src/utils/avatarQualityStore.ts
++++ b/src/utils/avatarQualityStore.ts
+@@ -1,6 +1,5 @@
+ import { useEffect, useState, useSyncExternalStore } from "react";
+ import {
+-  avatarDprCap,
+   avatarVariantUrl,
+   capabilityTier,
+   floorTier,
+@@ -305,7 +304,7 @@ async function probeCapability(): Promise<void> {
+     mainThreadBusy,
+   };
+   const capability = capabilityTier(signals);
+-  setState({ capability, dprCap: avatarDprCap(signals), probe: signals });
++  setState({ capability, dprCap: null, probe: signals });
+   rememberTier(capability);
+ }
+ 
