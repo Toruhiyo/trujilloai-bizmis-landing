@@ -2404,24 +2404,20 @@
   }
   // the reveal's clerk (Oriol 2027-01-01: chosen from a carousel of characters; ?revealAvatar=<id> for probes)
   const PROMO_REVEAL_AVATAR = (new URLSearchParams(window.location.search).get('revealAvatar') || 'yusuke').trim().toLowerCase();
-  // how the clerk is chosen: 'vertical' (a reel), 'horizontal' (a row passing by), 'swap' (one after another in place), 'none'
-  const PROMO_REVEAL_CAST_STYLE = (new URLSearchParams(window.location.search).get('revealCast') || 'vertical').trim().toLowerCase();
-  const PROMO_REVEAL_CAST = ['will', 'carmen', 'omar', 'yue', 'echo', 'zuri', 'matt', 'amber', 'yusuke', 'leila', 'victor', 'kiran', 'teo'];
-  const PROMO_REVEAL_CAST_PASS = 5;       // characters that go by before the chosen one
+  // who goes by before the clerk is chosen, and the two after it (stills and gestures: film/scripts/capture-reveal-cast.sh)
+  const PROMO_REVEAL_CAST = { before: ['will', 'carmen', 'omar', 'yue', 'echo'], after: ['zuri', 'matt'], spare: 'leila' };
+  const PROMO_REVEAL_CAST_ON = new URLSearchParams(window.location.search).get('revealCast') !== 'none';
   const PROMO_REVEAL_CAST_MS = 1130;      // over before the narrator says "salesperson"; the scene's marks don't move
-  const PROMO_REVEAL_CAST_STILLS = new Map();
-  function promoRevealLineup() {
-    const others = PROMO_REVEAL_CAST.filter((id) => id !== PROMO_REVEAL_AVATAR);
-    const lineup = others.slice(0, PROMO_REVEAL_CAST_PASS);
-    lineup.push(PROMO_REVEAL_AVATAR, ...others.slice(PROMO_REVEAL_CAST_PASS, PROMO_REVEAL_CAST_PASS + 2));   // two more wait behind the chosen one
-    return lineup;
+  const PROMO_REVEAL_CAST_GESTURE_MS = 560;   // a sheet's gesture is in full swing this far in: when its character is in the middle
+  let promoCastSheets = null;
+  function loadPromoCast() {
+    if (!PROMO_REVEAL_CAST_ON || promoCastSheets) return;
+    const notHero = (ids) => ids.map((id) => (id === PROMO_REVEAL_AVATAR ? PROMO_REVEAL_CAST.spare : id));
+    const sheet = (id) => { const img = new Image(); img.src = `/promo/reveal-cast/${id}.webp`; img.decode?.().catch(() => {}); return { id, img }; };
+    promoCastSheets = { before: notHero(PROMO_REVEAL_CAST.before).map(sheet), after: notHero(PROMO_REVEAL_CAST.after).map(sheet), map: null };
+    fetch('/promo/reveal-cast/cast.json').then((res) => res.json()).then((map) => { promoCastSheets.map = map; }).catch(() => {});
   }
-  if (PROMO_REVEAL_CAST_STYLE !== 'none') {
-    promoRevealLineup().forEach((id) => {
-      const still = new Image(); still.src = `/promo/reveal-cast/${id}.webp`; still.decode?.().catch(() => {});
-      PROMO_REVEAL_CAST_STILLS.set(id, still);
-    });
-  }
+  loadPromoCast();
   // probe tool: ?bustCapture=<css colour> leaves only the clerk on that colour (the reveal carousel's stills are matted
   // from a white and a black pass)
   const PROMO_BUST_CAPTURE = new URLSearchParams(window.location.search).get('bustCapture');
@@ -2432,7 +2428,9 @@
   }
   const PROMO_BIZMIS_STAMP_SCALE = 0.9;
   const PROMO_BIZMIS_STAMP_OFFSET_X = 0;   // the v2 wordmark has symmetric padding (-0.022 compensated the old mark+wordmark)
-  const PROMO_BIZMIS_LOOK = promoGen2Look(PROMO_REVEAL_AVATAR, BIZMIS_ORANGE);
+  // ?revealLook=<json>: another style for the clerk (clothes, accessories, smile, hair, eyes, skin, colors), for probes
+  const PROMO_REVEAL_LOOK = (() => { try { return JSON.parse(new URLSearchParams(window.location.search).get('revealLook') || '{}'); } catch { return {}; } })();
+  const PROMO_BIZMIS_LOOK = promoGen2Look(PROMO_REVEAL_AVATAR, BIZMIS_ORANGE, PROMO_REVEAL_LOOK);
   const PROMO_BIZMIS_AVATAR_MODEL_URL = PROMO_BIZMIS_LOOK.avatarModelUrl;
   const PROMO_WIDGET_REMOUNT_MS = 280;
   const PROMO_WIDGET_FADE_MS = 480;
@@ -6265,8 +6263,13 @@
         document.documentElement.classList.add('is-promo-clerk');
         // the clerk springs in (it used to appear at full size in one frame)
         const arriving = [...document.querySelectorAll('[id="bizmis-avatar-embed"]')].find((node) => !node.closest('svg'))?.closest('[data-promo-widget]');
-        if (arriving && PROMO_REVEAL_CAST_STYLE !== 'none' && !prefersReducedMotion()) {
-          this.castClerk(arriving).then(() => armOpeningWave());
+        if (PROMO_BUST_CAPTURE) {   // the cast's capture: this character's gesture from PROMO_CAST_GESTURE_AT_MS on, nothing else
+          const gesture = new URLSearchParams(window.location.search).get('bustGesture') || 'waving';
+          window.setTimeout(() => window.AvatarVoicechat?.playGesture?.(gesture), 1400);
+          return;
+        }
+        if (arriving && promoCastSheets?.map && !prefersReducedMotion()) {
+          this.castClerk(arriving);
           return;
         }
         arriving?.classList.add('is-arriving');
@@ -6281,63 +6284,67 @@
       });
     }
 
-    // The clerk is chosen from a cast (Oriol 2027-01-01: "que apareixi com seleccionat entre ... una mica de carrusel"):
-    // the characters go by where the clerk will stand, slow down and stop on the chosen one, who is the live avatar from
-    // then on. Stills of the same widget, light and pose, laid over the live canvas, so the hand-over doesn't jump.
-    // Stepped on the film's clock; it lives inside the entrance's own time.
+    // The clerk is chosen from a cast (Oriol 2027-01-01: "que apareixi com seleccionat entre ... una mica de carrusel";
+    // vertical, "que no estiguin congelats al passar"): the characters go by from below, each in the middle of its own
+    // gesture, slow down and stop on the chosen one, which is the live avatar all along, already raising its hand.
+    // Stepped on the film's clock, inside the entrance's own time.
     castClerk(host) {
+      const embed = host.querySelector('[id="bizmis-avatar-embed"]');
       const canvas = [...host.querySelectorAll('canvas')].find((node) => node.getBoundingClientRect().width > 100);
-      if (!canvas) return Promise.resolve();
-      const fit = host.offsetWidth / Math.max(1, host.getBoundingClientRect().width);
+      if (!embed || !canvas) return;
+      const { map, before, after } = promoCastSheets;
       const hb = host.getBoundingClientRect(); const cb = canvas.getBoundingClientRect();
-      const W = cb.width * fit; const H = cb.height * fit;
-      const lineup = promoRevealLineup(); const last = lineup.indexOf(PROMO_REVEAL_AVATAR);
-      const style = PROMO_REVEAL_CAST_STYLE;
+      const fit = host.offsetWidth / Math.max(1, hb.width);
+      const W = cb.width * fit; const H = cb.height * fit; const k = W / map.canvas[0];   // layout px per sheet px
       const box = document.createElement('div');
-      box.className = `promo-cast is-${style}`;
+      box.className = 'promo-cast';
       box.style.cssText = `left:${((cb.left - hb.left) * fit).toFixed(2)}px;top:${((cb.top - hb.top) * fit).toFixed(2)}px;width:${W.toFixed(2)}px;height:${H.toFixed(2)}px`;
-      box.innerHTML = '<svg class="promo-cast__blur" aria-hidden="true"><filter id="promo-cast-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="0"/></filter></svg><div class="promo-cast__window"><div class="promo-cast__strip"></div></div>';
-      const strip = box.querySelector('.promo-cast__strip'); const blur = box.querySelector('feGaussianBlur');
-      const faces = lineup.map((id) => {
-        const img = document.createElement('img'); img.src = `/promo/reveal-cast/${id}.webp`; img.alt = ''; img.decoding = 'sync';
-        strip.append(img); return img;
+      box.innerHTML = '<svg class="promo-cast__blur" aria-hidden="true"><filter id="promo-cast-blur" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="0"/></filter></svg>';
+      const blur = box.querySelector('feGaussianBlur');
+      const hero = before.length;
+      const faces = [...before, null, ...after].map((face) => {
+        if (!face) return { el: embed };
+        const at = map.cast[face.id]; const el = document.createElement('canvas');
+        el.width = at.w; el.height = at.h;
+        el.style.cssText = `left:${(at.x * k).toFixed(2)}px;top:${(at.y * k).toFixed(2)}px;width:${(at.w * k).toFixed(2)}px;height:${(at.h * k).toFixed(2)}px`;
+        box.append(el);
+        return { el, at, img: face.img, ctx: el.getContext('2d') };
       });
+      const along = H * 0.47;   // from one character to the next (a bust is 0.41 H)
+      // slows down all the way, goes a hair past the chosen one and comes back
+      const travel = (u) => hero * (1 - (1 - u) ** 2.3 + 0.03 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - 0.62) / 0.38))));
+      // when each one is in the middle: its gesture is in full swing then
+      const middle = faces.map((_, i) => { let u = 0; while (u < 1 && travel(u) < i) u += 0.002; return u * PROMO_REVEAL_CAST_MS + Math.max(0, i - hero) * 260; });
+      let was = null;
       host.classList.add('is-casting');
       host.append(box);
-      const along = style === 'horizontal' ? W * 0.35 : H * 0.455;   // from one character to the next (a bust is 0.25-0.32 W x 0.41 H)
-      let before = null;
-      const place = (pos, leave) => {
-        faces.forEach((img, i) => {
-          const d = i - pos; const far = Math.abs(d);
-          if (style === 'swap') {
-            const on = Math.round(Math.min(last, pos)) === i;
-            const since = Math.min(1, Math.max(0, (pos - (i - 0.5)) * 2));   // 0 as it comes in, 1 by the time it is settled
-            img.style.opacity = on ? '1' : '0';
-            img.style.scale = on ? (1 + 0.06 * (1 - since) ** 2).toFixed(4) : '1';
-            return;
-          }
-          img.style.opacity = (far > 1.9 ? 0 : i === last ? 1 : Math.max(0, 1 - Math.max(0, far - 0.6) * 0.75) * (1 - leave)).toFixed(3);
-          img.style.translate = style === 'horizontal' ? `${(d * along).toFixed(2)}px 0` : `0 ${(d * along).toFixed(2)}px`;
-          img.style.scale = (1 - 0.14 * Math.min(1, far)).toFixed(4);
+      let waving = false;
+      tweenStep(PROMO_REVEAL_CAST_MS, (_, u) => {
+        const pos = travel(u); const ms = u * PROMO_REVEAL_CAST_MS;
+        // the blur a shutter leaves: part of what moves in a frame, the way it moves
+        const dev = was == null ? 0 : Math.min(16, Math.abs(pos - was) * along * 0.07); was = pos;
+        blur.setAttribute('stdDeviation', `0 ${dev.toFixed(2)}`);
+        const filter = dev > 0.4 ? 'url(#promo-cast-blur)' : '';
+        const entering = Math.min(1, u * 7); const leaving = 1 - Math.min(1, Math.max(0, (u - 0.82) / 0.18));
+        faces.forEach((face, i) => {
+          const d = i - pos; const far = Math.abs(d); const { el } = face;
+          const shown = far < 1.9;
+          el.style.opacity = (shown ? entering * (i === hero ? 1 : leaving * (1 - 0.35 * Math.min(1, far))) : 0).toFixed(3);
+          el.style.translate = `0 ${(d * along).toFixed(2)}px`;
+          el.style.filter = shown ? filter : '';
+          if (!face.ctx || !shown) return;
+          const { at } = face;
+          const f = Math.min(at.frames - 1, Math.max(0, Math.round((ms - middle[i] + PROMO_REVEAL_CAST_GESTURE_MS) * 30 / 1000)));
+          face.ctx.clearRect(0, 0, at.w, at.h);
+          face.ctx.drawImage(face.img, (f % at.cols) * at.w, Math.floor(f / at.cols) * at.h, at.w, at.h, 0, 0, at.w, at.h);
         });
-        // the blur a shutter would leave: half of what moves in a frame, along the way it moves
-        const speed = before == null || style === 'swap' ? 0 : Math.abs(pos - before) * along * 0.09;
-        const dev = Math.min(20, speed).toFixed(2);
-        blur.setAttribute('stdDeviation', style === 'horizontal' ? `${dev} 0` : `0 ${dev}`);
-        strip.style.filter = Number(dev) > 0.4 ? 'url(#promo-cast-blur)' : 'none';
-        before = pos;
-      };
-      // slows down all the way, goes a hair past the chosen one and comes back
-      const travel = (u) => { const t = 1 - (1 - u) ** (style === 'swap' ? 1.7 : 2.3); return t + (style === 'horizontal' ? 0.018 : 0.035) * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - 0.62) / 0.38))) * (style === 'swap' ? 0 : 1); };
-      return tweenStep(PROMO_REVEAL_CAST_MS, (e, u) => {
-        box.style.opacity = Math.min(1, u * 7).toFixed(3);
-        place(last * travel(u), Math.min(1, Math.max(0, (u - 0.84) / 0.16)));
+        if (!waving && u > 0.66) { waving = true; armOpeningWave(); }
       }, (u) => u).then(() => {
-        place(last, 1);
-        host.classList.remove('is-casting');   // the live clerk is under the still
-        tweenStep(160, (e) => { box.style.opacity = (1 - e).toFixed(3); }, (u) => u).then(() => box.remove());
+        embed.style.opacity = ''; embed.style.translate = ''; embed.style.filter = '';
+        box.remove();
+        host.classList.remove('is-casting');
         // and it is this one: a small pop around its own centre
-        tweenStep(420, (e, u) => { host.style.scale = (1 + 0.05 * Math.sin(Math.PI * u) * (1 - 0.35 * u)).toFixed(4); }, (u) => u).then(() => { host.style.scale = ''; });
+        tweenStep(420, (_, u) => { host.style.scale = (1 + 0.05 * Math.sin(Math.PI * u) * (1 - 0.35 * u)).toFixed(4); }, (u) => u).then(() => { host.style.scale = ''; });
       });
     }
 

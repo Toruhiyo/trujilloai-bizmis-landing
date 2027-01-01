@@ -70,7 +70,7 @@ clock); a short probe clip is how an effect gets approved.
   2027-01-01) with `film/widget-local.patch` on it: the avatar never drops its resolution when it measures a slow
   machine, which an export always is. To refresh: worktree off the widget's main, `git apply` the patch, `npm ci`,
   `npx vite build`, copy `dist/avatar-widget.js`, `avatar-widget-style.css` and `assets/models/avatar-animations.glb`.
-- **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-cast.sh`, then `reveal-cast-matte.py`.
+- **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-gestures.sh`, then `reveal-gestures-matte.py` (every film frame of each gesture). Styles for the clerk: `probe-reveal-looks.py`, `?revealAvatar=`, `?revealLook=<json>`.
 
 ## Releasing a cut (vNN)
 
