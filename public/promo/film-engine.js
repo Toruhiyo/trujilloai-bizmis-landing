@@ -2402,6 +2402,13 @@
       eyeColor: over.eyes || null,
     };
   }
+  // the hoodie with a hood you can see (Oriol 2027-01-01): the published one only has it at the back. Until the CDN's is
+  // replaced, the film's widget gets this file for it
+  const promoFetch = window.fetch.bind(window);
+  window.fetch = (input, init) => {
+    const url = typeof input === 'string' ? input : input?.url || String(input);
+    return /\/avatars\/v2\/models\/clothes\/(?:low\/)?hoodie\.glb/.test(url) ? promoFetch('/promo/avatars/hoodie.glb', { signal: init?.signal || input?.signal }) : promoFetch(input, init);
+  };
   // the reveal's clerk (Oriol 2027-01-01: chosen from a carousel of characters; ?revealAvatar=<id> for probes)
   const PROMO_REVEAL_AVATAR = (new URLSearchParams(window.location.search).get('revealAvatar') || 'yusuke').trim().toLowerCase();
   // who goes by before the clerk is chosen, and the two after it (stills and gestures: film/scripts/capture-reveal-cast.sh)
@@ -2428,6 +2435,8 @@
   }
   const PROMO_BIZMIS_STAMP_SCALE = 0.9;
   const PROMO_BIZMIS_STAMP_OFFSET_X = 0;   // the v2 wordmark has symmetric padding (-0.022 compensated the old mark+wordmark)
+  // Oriol 2027-01-01: no glasses, the earring, the orange hoodie
+  PROMO_GEN2_LOOKS.yusuke = { clothes: 'hoodie', accessories: ['hoop-and-stud'], smile: 'teeth' };
   // ?revealLook=<json>: another style for the clerk (clothes, accessories, smile, hair, eyes, skin, colors), for probes
   const PROMO_REVEAL_LOOK = (() => { try { return JSON.parse(new URLSearchParams(window.location.search).get('revealLook') || '{}'); } catch { return {}; } })();
   const PROMO_BIZMIS_LOOK = promoGen2Look(PROMO_REVEAL_AVATAR, BIZMIS_ORANGE, PROMO_REVEAL_LOOK);

@@ -70,6 +70,10 @@ clock); a short probe clip is how an effect gets approved.
   2027-01-01) with `film/widget-local.patch` on it: the avatar never drops its resolution when it measures a slow
   machine, which an export always is. To refresh: worktree off the widget's main, `git apply` the patch, `npm ci`,
   `npx vite build`, copy `dist/avatar-widget.js`, `avatar-widget-style.css` and `assets/models/avatar-animations.glb`.
+- **The hoodie** (`public/promo/avatars/hoodie.glb`): the published 2.0 garment with a hood that shows from the front, its
+  edges crossed, and cords out of their eyelets; the film's widget gets it instead of the CDN's (`film-engine.js`,
+  `promoFetch`). Made by `film/avatars/hoodie/` (`build.py` models it, `pack.py` joins it with weights and shade; then
+  `gltf-transform prune --keep-attributes true` and `meshopt --level high`). Goes on every character.
 - **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-gestures.sh`, then `reveal-gestures-matte.py` (every film frame of each gesture). Styles for the clerk: `probe-reveal-looks.py`, `?revealAvatar=`, `?revealLook=<json>`.
 
 ## Releasing a cut (vNN)
