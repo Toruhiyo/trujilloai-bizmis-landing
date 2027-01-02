@@ -1,3 +1,55 @@
+diff --git a/src/components/AvatarVoicechatMain.tsx b/src/components/AvatarVoicechatMain.tsx
+index 018e6a3..808e4e5 100644
+--- a/src/components/AvatarVoicechatMain.tsx
++++ b/src/components/AvatarVoicechatMain.tsx
+@@ -4870,7 +4870,7 @@ const AvatarVoicechatMain: React.FC<AvatarVoicechatMainProps> = ({
+                   onReopen={handleReopenWidget}
+                   dockToBottomRight={isMobileDetected}
+                   isMobile={isMobileDetected}
+-                  isVoiceLive={voiceEnabled && isConnected}
++                  isVoiceLive={false}
+                   isAgentSpeaking={isAgentSpeakingUi}
+                   isDark={resolvedThemeMode === "dark"}
+                   label={
+diff --git a/src/components/chat/ChatInputBar.tsx b/src/components/chat/ChatInputBar.tsx
+index 480bf53..23f8506 100644
+--- a/src/components/chat/ChatInputBar.tsx
++++ b/src/components/chat/ChatInputBar.tsx
+@@ -94,7 +94,7 @@ const ChatInputBar: React.FC<ChatInputBarProps> = ({
+   /* A live call shows in the composer itself (waveform, accent frame, a
+      placeholder that says talking and typing both work), so the switch from
+      text to voice is obvious and the field stays usable. */
+-  const isVoiceLive = callActive && !callPending;
++  const isVoiceLive = false && callActive && !callPending;
+   const composerPlaceholder = isVoiceLive
+     ? t("CHAT_VOICE_LIVE_PLACEHOLDER", { defaultValue: "Talk, or type a message" })
+     : placeholder;
+diff --git a/src/components/chat/DesktopLiteChat.tsx b/src/components/chat/DesktopLiteChat.tsx
+index 126d7a7..d2c5a69 100644
+--- a/src/components/chat/DesktopLiteChat.tsx
++++ b/src/components/chat/DesktopLiteChat.tsx
+@@ -610,7 +610,7 @@ const DesktopLiteChat: React.FC<DesktopLiteChatProps> = ({
+   );
+   /* A live call shows on the bar the way it shows in the card's composer:
+      waveform, accent frame, a placeholder that keeps typing on the table. */
+-  const isVoiceLive = isVoiceChatMode && !isCallPending;
++  const isVoiceLive = false && isVoiceChatMode && !isCallPending;
+   const barPlaceholder = isVoiceLive
+     ? t("CHAT_VOICE_LIVE_PLACEHOLDER", { defaultValue: "Talk, or type a message" })
+     : inputPlaceholder;
+diff --git a/src/components/chat/MobileLiteChat.tsx b/src/components/chat/MobileLiteChat.tsx
+index 02ef52a..bd3e995 100644
+--- a/src/components/chat/MobileLiteChat.tsx
++++ b/src/components/chat/MobileLiteChat.tsx
+@@ -447,7 +447,7 @@ const MobileLiteChat: React.FC<MobileLiteChatProps> = ({
+   const isSendDisabled = !hasDraft || showTermsCard;
+   /* A live call shows in the composer (waveform, accent frame, a placeholder
+      that keeps typing on the table), as on desktop. */
+-  const isVoiceLive = isVoiceChatMode && !isCallPending;
++  const isVoiceLive = false && isVoiceChatMode && !isCallPending;
+   const voiceLivePlaceholder = t("CHAT_VOICE_LIVE_PLACEHOLDER", {
+     defaultValue: "Talk, or type a message",
+   });
 diff --git a/src/utils/avatarQualityStore.ts b/src/utils/avatarQualityStore.ts
 index f39ac00..e114849 100644
 --- a/src/utils/avatarQualityStore.ts

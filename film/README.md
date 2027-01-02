@@ -68,7 +68,7 @@ clock); a short probe clip is how an effect gets approved.
 
 - **The film's widget** (`public/promo/widget-local/`): a build of trujilloai-bizmis-widget `origin/main` (6b5ced9,
   2027-01-01) with `film/widget-local.patch` on it: the avatar never drops its resolution when it measures a slow
-  machine, which an export always is. To refresh: worktree off the widget's main, `git apply` the patch, `npm ci`,
+  machine, which an export always is, and a live call does not change the composer ("Talk, or type a message"), as in v38. To refresh: worktree off the widget's main, `git apply` the patch, `npm ci`,
   `npx vite build`, copy `dist/avatar-widget.js`, `avatar-widget-style.css` and `assets/models/avatar-animations.glb`.
 - **The hoodie** (source: `film/avatars/hoodie/`): the 2.0 garment with a hood that shows from the front. On the CDN since
   2027-01-02, same file (sha1 8fdad064), so the film takes it from there. Made by `make.sh`: `build.py` lays the hood as one
