@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Este prototipo de chat de voz es solo para mostrar la viabilidad de la solución y no representa la calidad final de una solución o producto. Puede experimentar retrasos o problemas de reconocimiento.<br/>Características clave: <strong>Navegación web autónoma</strong>, <strong>Resaltado de texto</strong> y <strong>Rellenado automático de formularios</strong>."
   },
-  "GREETING": {
-    "1": "¡Hola! Bienvenido al chat de voz. ¿En qué puedo ayudarte hoy?",
-    "2": "¡Hola! Estoy aquí para ayudarte con lo que necesites.",
-    "3": "¡Saludos! ¿Cómo puedo asistirte hoy?",
-    "4": "¡Bienvenido! Dime qué necesitas y haré lo posible por ayudarte.",
-    "5": "¡Asistente de voz a tu servicio! ¡Listo para ayudar!",
-    "DEFAULT": "¡Hola! ¿Qué necesitas hoy?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "¡Hola! Soy {{agentName}}, de {{storeName}}. ¿En qué puedo ayudarte hoy?",
+    "AGENT": "¡Hola! Soy {{agentName}}. ¿En qué puedo ayudarte hoy?",
+    "STORE": "¡Te damos la bienvenida a {{storeName}}! ¿En qué puedo ayudarte hoy?",
+    "NEUTRAL": "¡Hola! ¿En qué puedo ayudarte hoy?"
   },
   "RESUME_GREETING": {
     "1": "¡He vuelto! Sigamos donde lo dejamos.",
@@ -32,11 +30,6 @@
     "3": "¡Sigo aquí! ¿Qué estábamos mirando?",
     "DEFAULT": "Bueno, ¿por dónde íbamos?"
   },
-  "FEEDBACK_TITLE": "¿Cómo fue tu experiencia?",
-  "FEEDBACK_THUMBS_UP": "Buena",
-  "FEEDBACK_THUMBS_DOWN": "Podría mejorar",
-  "FEEDBACK_ERROR": "Error al enviar comentario",
-  "FEEDBACK_SUCCESS": "¡Gracias por tu comentario!",
   "ERROR_GENERIC": "No se pudo iniciar el chat",
   "MOBILE_TAP_AVATAR_TO_START": "Toca y habla",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Conectando...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Finalizar voz",
   "CHAT_CALL_START": "Iniciar chat de voz",
   "CHAT_CALL_END": "Colgar",
+  "CHAT_VOICE_ON": "Voz activada",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Habla o escribe un mensaje",
   "CHAT_LAUNCHER_TITLE": "Iniciar un chat escrito",
   "CHAT_NEW_SESSION": "Nueva sesión",
   "CHAT_HIDE_PANEL": "Volver al avatar",
@@ -105,6 +100,8 @@
   "USE_TEXT_CHAT": "Usar chat de texto",
   "OR": "O",
   "MIC_BLOCKED_HINT": "Permite el micro en los permisos de la página",
+  "MIC_POLICY_HINT": "El micro no se puede usar en esta página",
+  "DEGRADED_VOICE_POLICY_HINT": "El micro no se puede usar en esta página. Escríbeme; seguiré hablando en voz alta.",
   "MIC_OS_BLOCKED_HINT": "Permite el micro en los ajustes del dispositivo",
   "CONTROLS": {
     "MICROPHONE": {
@@ -236,5 +233,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Idioma no soportado para chat de voz."
+  "LANGUAGE_NOT_SUPPORTED": "Idioma no soportado para chat de voz.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Busca o pregúntale a {{agentName}} lo que quieras",
+    "ASK_BUTTON": "Preguntar a {{agentName}}",
+    "CLOSE": "Cerrar búsqueda",
+    "NO_MATCHES": "Sin coincidencias exactas. Pulsa Intro y {{agentName}} lo buscará.",
+    "SEE_ALL": "Ver todos los resultados de “{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Desde aquí no llego a tu tienda. Pruébame en Preview."
 }

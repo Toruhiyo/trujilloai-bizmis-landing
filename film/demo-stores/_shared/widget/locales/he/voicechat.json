@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "אב הטיפוס הזה של הצ'אט הקולי נועד רק להדגים את הרעיון ואינו מייצג את האיכות הסופית של הפתרון או המוצר. ייתכנו עיכובים, תקלות ובעיות נוספות.<br/>יכולות עיקריות: <strong>ניווט אוטונומי באתר</strong>, <strong>הדגשת טקסט</strong> ו<strong>מילוי טפסים</strong>."
   },
-  "GREETING": {
-    "1": "שלום! ברוך הבא לצ'אט הקולי. איך אפשר לעזור היום?",
-    "2": "היי! אני כאן כדי לעזור בכל מה שתצטרך.",
-    "3": "שלום! במה אוכל לסייע היום?",
-    "4": "ברוך הבא! ספר לי מה אתה מחפש ואשמח לעזור.",
-    "5": "העוזר הקולי לשירותך! מוכן לעזור!",
-    "DEFAULT": "שלום! מה מחפשים היום?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "שלום, אני {{agentName}} מ-{{storeName}}. איך אפשר לעזור היום?",
+    "AGENT": "שלום, אני {{agentName}}. איך אפשר לעזור היום?",
+    "STORE": "ברוכים הבאים ל-{{storeName}}! איך אפשר לעזור היום?",
+    "NEUTRAL": "שלום! איך אפשר לעזור היום?"
   },
   "RESUME_GREETING": {
     "1": "היי, חזרתי! בוא נמשיך מאיפה שהפסקנו.",
@@ -32,11 +30,6 @@
     "3": "עדיין כאן! על מה הסתכלנו?",
     "DEFAULT": "אז איפה היינו?"
   },
-  "FEEDBACK_TITLE": "איך הייתה החוויה?",
-  "FEEDBACK_THUMBS_UP": "טובה",
-  "FEEDBACK_THUMBS_DOWN": "אפשר להשתפר",
-  "FEEDBACK_ERROR": "לא הצלחנו לשלוח את המשוב",
-  "FEEDBACK_SUCCESS": "תודה על המשוב!",
   "ERROR_GENERIC": "לא הצלחנו להתחיל את הצ'אט הקולי",
   "MOBILE_TAP_AVATAR_TO_START": "הקש ודבר",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "מתחבר...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "סיים קול",
   "CHAT_CALL_START": "התחל צ'אט קולי",
   "CHAT_CALL_END": "סיים שיחה",
+  "CHAT_VOICE_ON": "הקול פועל",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "דברו או כתבו הודעה",
   "CHAT_LAUNCHER_TITLE": "התחל צ'אט בכתב",
   "CHAT_NEW_SESSION": "שיחה חדשה",
   "CHAT_HIDE_PANEL": "חזרה לדמות",
@@ -236,5 +231,12 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "השפה הזו אינה נתמכת בצ'אט הקולי."
+  "LANGUAGE_NOT_SUPPORTED": "השפה הזו אינה נתמכת בצ'אט הקולי.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "חפשו או שאלו את {{agentName}}",
+    "ASK_BUTTON": "לשאול את {{agentName}}",
+    "CLOSE": "סגירת החיפוש",
+    "NO_MATCHES": "אין התאמות מדויקות. הקישו Enter ו-{{agentName}} יחפש.",
+    "SEE_ALL": "כל התוצאות עבור „{{query}}”"
+  }
 }

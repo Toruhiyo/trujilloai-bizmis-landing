@@ -18,13 +18,11 @@
     "TITLE": "Proof of Concept",
     "MESSAGE": "Dieser Sprachchat-Prototyp soll nur das Konzept zeigen und entspricht nicht der finalen Qualität einer Lösung oder eines Produkts. Verzögerungen, Fehler und andere Probleme sind möglich.<br/>Kernfunktionen: <strong>Autonome Web-Navigation</strong>, <strong>Text hervorheben</strong> und <strong>Formulare ausfüllen</strong>."
   },
-  "GREETING": {
-    "1": "Hallo! Willkommen im Sprachchat. Wie kann ich Ihnen heute helfen?",
-    "2": "Hallo! Ich bin für Sie da, bei allem, was Sie brauchen.",
-    "3": "Guten Tag! Womit kann ich Ihnen heute behilflich sein?",
-    "4": "Willkommen! Sagen Sie mir einfach, was Sie brauchen, ich helfe Ihnen gern.",
-    "5": "Ihr Sprachassistent ist da und hilft Ihnen gern!",
-    "DEFAULT": "Hallo! Was darf es heute sein?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Hallo, ich bin {{agentName}} von {{storeName}}. Wie kann ich Ihnen heute helfen?",
+    "AGENT": "Hallo, ich bin {{agentName}}. Wie kann ich Ihnen heute helfen?",
+    "STORE": "Willkommen bei {{storeName}}! Wie kann ich Ihnen heute helfen?",
+    "NEUTRAL": "Hallo! Wie kann ich Ihnen heute helfen?"
   },
   "RESUME_GREETING": {
     "1": "Da bin ich wieder! Machen wir weiter, wo wir aufgehört haben.",
@@ -32,11 +30,6 @@
     "3": "Ich bin noch da! Was hatten wir uns gerade angesehen?",
     "DEFAULT": "Also, wo waren wir?"
   },
-  "FEEDBACK_TITLE": "Wie war es für Sie?",
-  "FEEDBACK_THUMBS_UP": "Gut",
-  "FEEDBACK_THUMBS_DOWN": "Geht besser",
-  "FEEDBACK_ERROR": "Feedback konnte nicht gesendet werden",
-  "FEEDBACK_SUCCESS": "Danke für Ihr Feedback!",
   "ERROR_GENERIC": "Sprachchat konnte nicht gestartet werden",
   "MOBILE_TAP_AVATAR_TO_START": "Tippen und sprechen",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Verbindung ...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Sprache beenden",
   "CHAT_CALL_START": "Sprachchat starten",
   "CHAT_CALL_END": "Auflegen",
+  "CHAT_VOICE_ON": "Sprache an",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Sprechen oder Nachricht schreiben",
   "CHAT_LAUNCHER_TITLE": "Textchat starten",
   "CHAT_NEW_SESSION": "Neue Sitzung",
   "CHAT_HIDE_PANEL": "Zurück zum Avatar",
@@ -105,6 +100,8 @@
   "USE_TEXT_CHAT": "Textchat nutzen",
   "OR": "ODER",
   "MIC_BLOCKED_HINT": "Mikrofon in den Seitenberechtigungen erlauben",
+  "MIC_POLICY_HINT": "Das Mikrofon kann auf dieser Seite nicht genutzt werden",
+  "DEGRADED_VOICE_POLICY_HINT": "Das Mikrofon kann auf dieser Seite nicht genutzt werden. Schreib mir einfach - ich spreche weiter laut.",
   "MIC_OS_BLOCKED_HINT": "Mikrofon in den Geräteeinstellungen erlauben",
   "CONTROLS": {
     "MICROPHONE": {
@@ -236,5 +233,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Diese Sprache wird im Sprachchat nicht unterstützt."
+  "LANGUAGE_NOT_SUPPORTED": "Diese Sprache wird im Sprachchat nicht unterstützt.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Suchen oder {{agentName}} etwas fragen",
+    "ASK_BUTTON": "{{agentName}} fragen",
+    "CLOSE": "Suche schließen",
+    "NO_MATCHES": "Keine genauen Treffer. Drücken Sie Enter und {{agentName}} sucht danach.",
+    "SEE_ALL": "Alle Ergebnisse für „{{query}}“ anzeigen"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Von hier aus erreiche ich Ihren Shop nicht. Testen Sie mich in Preview."
 }

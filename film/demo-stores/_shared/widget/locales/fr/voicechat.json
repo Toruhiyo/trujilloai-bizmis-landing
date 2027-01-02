@@ -18,13 +18,11 @@
     "TITLE": "Preuve de concept",
     "MESSAGE": "Ce prototype de chat vocal sert uniquement à illustrer le concept et ne reflète pas la qualité finale d'une solution ou d'un produit. Des lenteurs, des bugs et d'autres problèmes peuvent survenir.<br/>Fonctionnalités clés : <strong>Navigation web autonome</strong>, <strong>Mise en évidence de texte</strong> et <strong>Remplissage de formulaires</strong>."
   },
-  "GREETING": {
-    "1": "Bonjour ! Bienvenue sur le chat vocal. Comment puis-je vous aider aujourd'hui ?",
-    "2": "Bonjour ! Je suis là pour vous aider, quoi que vous cherchiez.",
-    "3": "Bonjour ! Que puis-je faire pour vous aujourd'hui ?",
-    "4": "Bienvenue ! Dites-moi ce qu'il vous faut et je ferai de mon mieux.",
-    "5": "Votre assistant vocal est là ! Prêt à vous aider !",
-    "DEFAULT": "Bonjour ! Qu'est-ce qui vous ferait plaisir aujourd'hui ?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Bonjour, je suis {{agentName}}, de {{storeName}}. Comment puis-je vous aider aujourd'hui ?",
+    "AGENT": "Bonjour, je suis {{agentName}}. Comment puis-je vous aider aujourd'hui ?",
+    "STORE": "Bienvenue chez {{storeName}} ! Comment puis-je vous aider aujourd'hui ?",
+    "NEUTRAL": "Bonjour ! Comment puis-je vous aider aujourd'hui ?"
   },
   "RESUME_GREETING": {
     "1": "Me revoilà ! Reprenons où nous en étions.",
@@ -32,11 +30,6 @@
     "3": "Toujours là ! Qu'est-ce qu'on regardait ?",
     "DEFAULT": "Alors, où en étions-nous ?"
   },
-  "FEEDBACK_TITLE": "Comment s'est passée votre expérience ?",
-  "FEEDBACK_THUMBS_UP": "Bien",
-  "FEEDBACK_THUMBS_DOWN": "Peut mieux faire",
-  "FEEDBACK_ERROR": "Envoi de l'avis impossible",
-  "FEEDBACK_SUCCESS": "Merci pour votre avis !",
   "ERROR_GENERIC": "Impossible de démarrer le chat vocal",
   "MOBILE_TAP_AVATAR_TO_START": "Touchez et parlez",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Connexion...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Arrêter la voix",
   "CHAT_CALL_START": "Démarrer le chat vocal",
   "CHAT_CALL_END": "Raccrocher",
+  "CHAT_VOICE_ON": "Voix activée",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Parlez ou écrivez un message",
   "CHAT_LAUNCHER_TITLE": "Démarrer un chat écrit",
   "CHAT_NEW_SESSION": "Nouvelle session",
   "CHAT_HIDE_PANEL": "Retour à l'avatar",
@@ -105,6 +100,8 @@
   "USE_TEXT_CHAT": "Utiliser le chat écrit",
   "OR": "OU",
   "MIC_BLOCKED_HINT": "Autorisez le micro dans les permissions de la page",
+  "MIC_POLICY_HINT": "Le micro ne peut pas être utilisé sur cette page",
+  "DEGRADED_VOICE_POLICY_HINT": "Le micro ne peut pas être utilisé sur cette page. Écrivez-moi ; je continuerai à parler à voix haute.",
   "MIC_OS_BLOCKED_HINT": "Autorisez le micro dans les réglages de l'appareil",
   "CONTROLS": {
     "MICROPHONE": {
@@ -236,5 +233,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Langue non prise en charge pour le chat vocal."
+  "LANGUAGE_NOT_SUPPORTED": "Langue non prise en charge pour le chat vocal.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Recherchez ou demandez à {{agentName}}",
+    "ASK_BUTTON": "Demander à {{agentName}}",
+    "CLOSE": "Fermer la recherche",
+    "NO_MATCHES": "Aucun résultat exact. Appuyez sur Entrée et {{agentName}} le cherchera.",
+    "SEE_ALL": "Voir tous les résultats pour « {{query}} »"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "D'ici, je n'ai pas accès à votre boutique. Essayez-moi dans Preview."
 }

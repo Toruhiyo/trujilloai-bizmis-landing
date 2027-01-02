@@ -18,13 +18,11 @@
     "TITLE": "Proof of Concept",
     "MESSAGE": "Denne stemmechatten er en prototype som bare skal vise konseptet, og den gjenspeiler ikke den endelige kvaliteten på en løsning eller et produkt. Forsinkelser, feil og andre problemer kan forekomme.<br/>Nøkkelfunksjoner: <strong>Selvstendig navigering på nettet</strong>, <strong>Utheving av tekst</strong> og <strong>Utfylling av skjemaer</strong>."
   },
-  "GREETING": {
-    "1": "Hei! Velkommen til stemmechatten. Hva kan jeg hjelpe deg med i dag?",
-    "2": "Hei der! Jeg er her og hjelper deg med det du trenger.",
-    "3": "God dag! Hva kan jeg hjelpe deg med i dag?",
-    "4": "Velkommen! Bare si hva du trenger, så hjelper jeg deg.",
-    "5": "Stemmeassistenten din er klar. Jeg hjelper deg gjerne!",
-    "DEFAULT": "Hei! Hva kan jeg hjelpe med i dag?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Hei, jeg er {{agentName}} fra {{storeName}}. Hva kan jeg hjelpe med i dag?",
+    "AGENT": "Hei, jeg er {{agentName}}. Hva kan jeg hjelpe med i dag?",
+    "STORE": "Velkommen til {{storeName}}! Hva kan jeg hjelpe med i dag?",
+    "NEUTRAL": "Hei! Hva kan jeg hjelpe med i dag?"
   },
   "RESUME_GREETING": {
     "1": "Hei, jeg er tilbake! Vi fortsetter der vi slapp.",
@@ -32,11 +30,6 @@
     "3": "Jeg er her fortsatt! Hva var det vi så på?",
     "DEFAULT": "Så, hvor var vi?"
   },
-  "FEEDBACK_TITLE": "Hvordan var opplevelsen?",
-  "FEEDBACK_THUMBS_UP": "Bra",
-  "FEEDBACK_THUMBS_DOWN": "Kan bli bedre",
-  "FEEDBACK_ERROR": "Tilbakemeldingen ble ikke sendt",
-  "FEEDBACK_SUCCESS": "Takk for tilbakemeldingen!",
   "ERROR_GENERIC": "Stemmechatten kunne ikke starte",
   "MOBILE_TAP_AVATAR_TO_START": "Trykk og snakk",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Kobler til ...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Avslutt stemme",
   "CHAT_CALL_START": "Start talechat",
   "CHAT_CALL_END": "Legg på",
+  "CHAT_VOICE_ON": "Tale på",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Snakk, eller skriv en melding",
   "CHAT_LAUNCHER_TITLE": "Start en chat",
   "CHAT_NEW_SESSION": "Ny økt",
   "CHAT_HIDE_PANEL": "Tilbake til avataren",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Språket støttes ikke i stemmechatten."
+  "LANGUAGE_NOT_SUPPORTED": "Språket støttes ikke i stemmechatten.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Søk, eller spør {{agentName}} om hva som helst",
+    "ASK_BUTTON": "Spør {{agentName}}",
+    "CLOSE": "Lukk søk",
+    "NO_MATCHES": "Ingen eksakte treff. Trykk Enter, så leter {{agentName}} etter det.",
+    "SEE_ALL": "Se alle resultater for «{{query}}»"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Herfra når jeg ikke butikken din. Prøv meg i Preview."
 }

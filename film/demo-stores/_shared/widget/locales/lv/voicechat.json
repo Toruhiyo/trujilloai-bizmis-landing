@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Šis balss tērzēšanas prototips ir paredzēts tikai idejas demonstrēšanai un neatspoguļo risinājuma vai produkta galīgo kvalitāti. Iespējami kavējumi, kļūdas un citas problēmas.<br/>Galvenās iespējas: <strong>Patstāvīga navigācija vietnē</strong>, <strong>Teksta izcelšana</strong> un <strong>Veidlapu aizpildīšana</strong>."
   },
-  "GREETING": {
-    "1": "Sveiki! Laipni lūdzam balss tērzēšanā. Kā varu šodien palīdzēt?",
-    "2": "Sveiki! Esmu šeit, lai palīdzētu ar visu, kas nepieciešams.",
-    "3": "Sveicināti! Kā varu jums šodien noderēt?",
-    "4": "Laipni lūdzam! Pastāstiet, ko meklējat, un darīšu visu iespējamo.",
-    "5": "Balss asistents jūsu rīcībā!",
-    "DEFAULT": "Sveiki! Ko vēlaties šodien?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Sveiki, es esmu {{agentName}} no {{storeName}}. Kā varu palīdzēt šodien?",
+    "AGENT": "Sveiki, es esmu {{agentName}}. Kā varu palīdzēt šodien?",
+    "STORE": "Laipni lūgti {{storeName}}! Kā varu palīdzēt šodien?",
+    "NEUTRAL": "Sveiki! Kā varu palīdzēt šodien?"
   },
   "RESUME_GREETING": {
     "1": "Sveiki, esmu atpakaļ! Turpināsim, kur pārtraucām.",
@@ -32,11 +30,6 @@
     "3": "Vēl esmu šeit! Ko mēs skatījāmies?",
     "DEFAULT": "Tātad, kur mēs palikām?"
   },
-  "FEEDBACK_TITLE": "Kā jums patika?",
-  "FEEDBACK_THUMBS_UP": "Labi",
-  "FEEDBACK_THUMBS_DOWN": "Varētu būt labāk",
-  "FEEDBACK_ERROR": "Neizdevās nosūtīt atsauksmi",
-  "FEEDBACK_SUCCESS": "Paldies par atsauksmi!",
   "ERROR_GENERIC": "Neizdevās sākt balss tērzēšanu",
   "MOBILE_TAP_AVATAR_TO_START": "Pieskarieties un runājiet",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Savienojas...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Izslēgt balsi",
   "CHAT_CALL_START": "Sākt balss tērzēšanu",
   "CHAT_CALL_END": "Beigt zvanu",
+  "CHAT_VOICE_ON": "Balss ieslēgta",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Runājiet vai rakstiet ziņu",
   "CHAT_LAUNCHER_TITLE": "Sākt rakstisku tērzēšanu",
   "CHAT_NEW_SESSION": "Jauna sesija",
   "CHAT_HIDE_PANEL": "Atpakaļ pie avatara",
@@ -236,5 +231,12 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Šī valoda balss tērzēšanā netiek atbalstīta."
+  "LANGUAGE_NOT_SUPPORTED": "Šī valoda balss tērzēšanā netiek atbalstīta.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Meklējiet vai jautājiet: {{agentName}}",
+    "ASK_BUTTON": "Jautāt: {{agentName}}",
+    "CLOSE": "Aizvērt meklēšanu",
+    "NO_MATCHES": "Nav precīzu atbilstību. Nospiediet Enter, un {{agentName}} to sameklēs.",
+    "SEE_ALL": "Visi rezultāti vaicājumam “{{query}}”"
+  }
 }

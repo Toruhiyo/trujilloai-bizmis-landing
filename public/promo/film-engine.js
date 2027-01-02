@@ -3160,30 +3160,31 @@
   // v35: every store re-recorded with the agent visibly talking (stores/reel/v35, same 3.2 s loops)
   // v36: re-recorded again with the widget highlight drawn natively in each page (stores/reel/v36): the tunnel
   // clips run longer (up to 5.5 s, they never wrap on screen) with each one's highlight in its last second in view
+  // Gen 2.0 (2027-01): re-recorded with the 2.0 clerks (film/demo-stores/_shared/gen2.js), same lengths and beats
   // v35: run cards open 1.3 s into their loop, where the agent is already talking (they flash by in < 1 s)
   const PROMO_REEL_STORES_V24 = {
-    'halcyon-optics': { device: 'desktop', color: '#C8B6F0', video: '/promo/stores/reel/v36/halcyon-optics-desktop-home.mp4', img: '/promo/stores/reel/v36/halcyon-optics-desktop-home.jpg' },
-    'kumo-tea': { device: 'phone', color: '#5BC76B', video: '/promo/stores/reel/v36/kumo-tea-phone-home.mp4', img: '/promo/stores/reel/v36/kumo-tea-phone-home.jpg' },
-    'sora-ceramics': { device: 'tablet', color: '#B07A9A', video: '/promo/stores/reel/v36/sora-ceramics-tablet-home.mp4', img: '/promo/stores/reel/v36/sora-ceramics-tablet-home.jpg' },
-    'powderline': { device: 'desktop', color: '#9ED8E8', video: '/promo/stores/reel/v36/powderline-desktop-home.mp4', img: '/promo/stores/reel/v36/powderline-desktop-home.jpg' },
-    'tidewater': { device: 'phone', color: '#F2705A', video: '/promo/stores/reel/v36/tidewater-phone-home.mp4', img: '/promo/stores/reel/v36/tidewater-phone-home.jpg' },
-    'maison-cacao': { device: 'desktop', color: '#2BBFA4', video: '/promo/stores/reel/v36/maison-cacao-desktop-home.mp4', img: '/promo/stores/reel/v36/maison-cacao-desktop-home.jpg' },
-    'liora': { device: 'tablet', color: '#E597A8', video: '/promo/stores/reel/v36/liora-tablet-home.mp4', img: '/promo/stores/reel/v36/liora-tablet-home.jpg' },
-    'grindline': { device: 'phone', color: '#1A7FC4', video: '/promo/stores/reel/v36/grindline-phone-home.mp4', img: '/promo/stores/reel/v36/grindline-phone-home.jpg' },
-    'kettle-and-crow': { start: 1.3, device: 'phone', color: '#B8306A', video: '/promo/stores/reel/v36/kettle-and-crow-phone-home.mp4', img: '/promo/stores/reel/v36/kettle-and-crow-phone-home.jpg', voice: 'quick-ko', category: 'Food & drink', feat: 'Matches it to their taste', ben: 'Repeat customers' },
-    'northpeak': { start: 1.3, device: 'phone', color: '#2A4FD6', video: '/promo/stores/reel/v36/northpeak-phone-home.mp4', img: '/promo/stores/reel/v36/northpeak-phone-home.jpg', voice: 'quick-zh', category: 'Health & wellness', feat: 'Explains every ingredient', ben: 'Trust that converts' },
-    'saltline': { start: 1.3, device: 'desktop', color: '#10A7B8', video: '/promo/stores/reel/v36/saltline-desktop-home.mp4', img: '/promo/stores/reel/v36/saltline-desktop-home.jpg', voice: 'quick-pt', category: 'Sports & outdoors', feat: 'Picks the right fit', ben: 'Fewer exchanges' },
-    'ridgeline-supply': { start: 1.3, device: 'desktop', color: '#0E6185', video: '/promo/stores/reel/v36/ridgeline-supply-desktop-home.mp4', img: '/promo/stores/reel/v36/ridgeline-supply-desktop-home.jpg' },
-    'nest-and-nook': { start: 1.3, device: 'tablet', color: '#86C2A2', video: '/promo/stores/reel/v36/nest-and-nook-tablet-home.mp4', img: '/promo/stores/reel/v36/nest-and-nook-tablet-home.jpg' },
-    'atelier-noor': { start: 1.3, device: 'desktop', color: '#A4408F', video: '/promo/stores/reel/v36/atelier-noor-desktop-home.mp4', img: '/promo/stores/reel/v36/atelier-noor-desktop-home.jpg' },
-    'little-timber': { start: 1.3, device: 'tablet', color: '#3A9FE6', video: '/promo/stores/reel/v36/little-timber-tablet-home.mp4', img: '/promo/stores/reel/v36/little-timber-tablet-home.jpg' },
-    'inkwell': { start: 1.3, device: 'tablet', color: '#22407C', video: '/promo/stores/reel/v36/inkwell-tablet-home.mp4', img: '/promo/stores/reel/v36/inkwell-tablet-home.jpg' },
-    'leaf-and-loam': { start: 1.3, device: 'tablet', color: '#139E6E', video: '/promo/stores/reel/v36/leaf-and-loam-tablet-home.mp4', img: '/promo/stores/reel/v36/leaf-and-loam-tablet-home.jpg' },
-    'spokehaus': { start: 1.3, device: 'phone', color: '#EE3F87', video: '/promo/stores/reel/v36/spokehaus-phone-home.mp4', img: '/promo/stores/reel/v36/spokehaus-phone-home.jpg' },
-    'juniper-linen': { start: 1.3, device: 'desktop', color: '#8E9FE8', video: '/promo/stores/reel/v36/juniper-linen-desktop-home.mp4', img: '/promo/stores/reel/v36/juniper-linen-desktop-home.jpg' },
-    'tonewood': { start: 1.3, device: 'tablet', color: '#5E2A63', video: '/promo/stores/reel/v36/tonewood-tablet-home.mp4', img: '/promo/stores/reel/v36/tonewood-tablet-home.jpg' },
-    'fetch-and-fern': { start: 1.3, device: 'desktop', color: '#138A86', video: '/promo/stores/reel/v36/fetch-and-fern-desktop-home.mp4', img: '/promo/stores/reel/v36/fetch-and-fern-desktop-home.jpg' },
-    'petal-and-post': { start: 1.3, device: 'phone', color: '#D63BC0', video: '/promo/stores/reel/v36/petal-and-post-phone-home.mp4', img: '/promo/stores/reel/v36/petal-and-post-phone-home.jpg' },
+    'halcyon-optics': { device: 'desktop', color: '#C8B6F0', video: '/promo/stores/reel/gen2/halcyon-optics-desktop-home.mp4', img: '/promo/stores/reel/gen2/halcyon-optics-desktop-home.jpg' },
+    'kumo-tea': { device: 'phone', color: '#5BC76B', video: '/promo/stores/reel/gen2/kumo-tea-phone-home.mp4', img: '/promo/stores/reel/gen2/kumo-tea-phone-home.jpg' },
+    'sora-ceramics': { device: 'tablet', color: '#B07A9A', video: '/promo/stores/reel/gen2/sora-ceramics-tablet-home.mp4', img: '/promo/stores/reel/gen2/sora-ceramics-tablet-home.jpg' },
+    'powderline': { device: 'desktop', color: '#9ED8E8', video: '/promo/stores/reel/gen2/powderline-desktop-home.mp4', img: '/promo/stores/reel/gen2/powderline-desktop-home.jpg' },
+    'tidewater': { device: 'phone', color: '#F2705A', video: '/promo/stores/reel/gen2/tidewater-phone-home.mp4', img: '/promo/stores/reel/gen2/tidewater-phone-home.jpg' },
+    'maison-cacao': { device: 'desktop', color: '#2BBFA4', video: '/promo/stores/reel/gen2/maison-cacao-desktop-home.mp4', img: '/promo/stores/reel/gen2/maison-cacao-desktop-home.jpg' },
+    'liora': { device: 'tablet', color: '#E597A8', video: '/promo/stores/reel/gen2/liora-tablet-home.mp4', img: '/promo/stores/reel/gen2/liora-tablet-home.jpg' },
+    'grindline': { device: 'phone', color: '#1A7FC4', video: '/promo/stores/reel/gen2/grindline-phone-home.mp4', img: '/promo/stores/reel/gen2/grindline-phone-home.jpg' },
+    'kettle-and-crow': { start: 1.3, device: 'phone', color: '#B8306A', video: '/promo/stores/reel/gen2/kettle-and-crow-phone-home.mp4', img: '/promo/stores/reel/gen2/kettle-and-crow-phone-home.jpg', voice: 'quick-ko', category: 'Food & drink', feat: 'Matches it to their taste', ben: 'Repeat customers' },
+    'northpeak': { start: 1.3, device: 'phone', color: '#2A4FD6', video: '/promo/stores/reel/gen2/northpeak-phone-home.mp4', img: '/promo/stores/reel/gen2/northpeak-phone-home.jpg', voice: 'quick-zh', category: 'Health & wellness', feat: 'Explains every ingredient', ben: 'Trust that converts' },
+    'saltline': { start: 1.3, device: 'desktop', color: '#10A7B8', video: '/promo/stores/reel/gen2/saltline-desktop-home.mp4', img: '/promo/stores/reel/gen2/saltline-desktop-home.jpg', voice: 'quick-pt', category: 'Sports & outdoors', feat: 'Picks the right fit', ben: 'Fewer exchanges' },
+    'ridgeline-supply': { start: 1.3, device: 'desktop', color: '#0E6185', video: '/promo/stores/reel/gen2/ridgeline-supply-desktop-home.mp4', img: '/promo/stores/reel/gen2/ridgeline-supply-desktop-home.jpg' },
+    'nest-and-nook': { start: 1.3, device: 'tablet', color: '#86C2A2', video: '/promo/stores/reel/gen2/nest-and-nook-tablet-home.mp4', img: '/promo/stores/reel/gen2/nest-and-nook-tablet-home.jpg' },
+    'atelier-noor': { start: 1.3, device: 'desktop', color: '#A4408F', video: '/promo/stores/reel/gen2/atelier-noor-desktop-home.mp4', img: '/promo/stores/reel/gen2/atelier-noor-desktop-home.jpg' },
+    'little-timber': { start: 1.3, device: 'tablet', color: '#3A9FE6', video: '/promo/stores/reel/gen2/little-timber-tablet-home.mp4', img: '/promo/stores/reel/gen2/little-timber-tablet-home.jpg' },
+    'inkwell': { start: 1.3, device: 'tablet', color: '#22407C', video: '/promo/stores/reel/gen2/inkwell-tablet-home.mp4', img: '/promo/stores/reel/gen2/inkwell-tablet-home.jpg' },
+    'leaf-and-loam': { start: 1.3, device: 'tablet', color: '#139E6E', video: '/promo/stores/reel/gen2/leaf-and-loam-tablet-home.mp4', img: '/promo/stores/reel/gen2/leaf-and-loam-tablet-home.jpg' },
+    'spokehaus': { start: 1.3, device: 'phone', color: '#EE3F87', video: '/promo/stores/reel/gen2/spokehaus-phone-home.mp4', img: '/promo/stores/reel/gen2/spokehaus-phone-home.jpg' },
+    'juniper-linen': { start: 1.3, device: 'desktop', color: '#8E9FE8', video: '/promo/stores/reel/gen2/juniper-linen-desktop-home.mp4', img: '/promo/stores/reel/gen2/juniper-linen-desktop-home.jpg' },
+    'tonewood': { start: 1.3, device: 'tablet', color: '#5E2A63', video: '/promo/stores/reel/gen2/tonewood-tablet-home.mp4', img: '/promo/stores/reel/gen2/tonewood-tablet-home.jpg' },
+    'fetch-and-fern': { start: 1.3, device: 'desktop', color: '#138A86', video: '/promo/stores/reel/gen2/fetch-and-fern-desktop-home.mp4', img: '/promo/stores/reel/gen2/fetch-and-fern-desktop-home.jpg' },
+    'petal-and-post': { start: 1.3, device: 'phone', color: '#D63BC0', video: '/promo/stores/reel/gen2/petal-and-post-phone-home.mp4', img: '/promo/stores/reel/gen2/petal-and-post-phone-home.jpg' },
   };
   // the run's cards: 0..4 take the skeleton slots in order, 5..13 take all nine flash slots in order, so the run plays
   // (flash, skeleton): kettle-and-crow, northpeak, saltline, ridgeline-supply, nest-and-nook, atelier-noor, little-timber, inkwell,
@@ -3194,15 +3195,15 @@
   const PROMO_REEL_SOFT_S = 0.5;   // a run card shorter than this hits soft (the strobe's tick, no streak)
   const PROMO_REEL_QUICK_FADE_S = 0.12;   // a quick store's voice fades out this long at its cut
   const PROMO_REEL_FLASH = [   // v24: fallback stills only (PROMO_REEL_CARDS fill every flash slot): the same v24 store each slot shows, never a hero or quick store
-    { img: '/promo/stores/reel/v24/kettle-and-crow-phone-home.jpg', device: 'phone', color: '#B8306A' },
-    { img: '/promo/stores/reel/v24/northpeak-phone-home.jpg', device: 'phone', color: '#2A4FD6' },
-    { img: '/promo/stores/reel/v24/saltline-desktop-home.jpg', device: 'desktop', color: '#10A7B8' },
-    { img: '/promo/stores/reel/v24/ridgeline-supply-desktop-home.jpg', device: 'desktop', color: '#0E6185' },
-    { img: '/promo/stores/reel/v24/atelier-noor-desktop-home.jpg', device: 'desktop', color: '#A4408F' },
-    { img: '/promo/stores/reel/v30/inkwell-tablet-home.jpg', device: 'tablet', color: '#22407C' },
-    { img: '/promo/stores/reel/v24/spokehaus-phone-home.jpg', device: 'phone', color: '#EE3F87' },
-    { img: '/promo/stores/reel/v30/tonewood-tablet-home.jpg', device: 'tablet', color: '#5E2A63' },
-    { img: '/promo/stores/reel/v24/petal-and-post-phone-home.jpg', device: 'phone', color: '#D63BC0' },
+    { img: '/promo/stores/reel/gen2/kettle-and-crow-phone-home.jpg', device: 'phone', color: '#B8306A' },
+    { img: '/promo/stores/reel/gen2/northpeak-phone-home.jpg', device: 'phone', color: '#2A4FD6' },
+    { img: '/promo/stores/reel/gen2/saltline-desktop-home.jpg', device: 'desktop', color: '#10A7B8' },
+    { img: '/promo/stores/reel/gen2/ridgeline-supply-desktop-home.jpg', device: 'desktop', color: '#0E6185' },
+    { img: '/promo/stores/reel/gen2/atelier-noor-desktop-home.jpg', device: 'desktop', color: '#A4408F' },
+    { img: '/promo/stores/reel/gen2/inkwell-tablet-home.jpg', device: 'tablet', color: '#22407C' },
+    { img: '/promo/stores/reel/gen2/spokehaus-phone-home.jpg', device: 'phone', color: '#EE3F87' },
+    { img: '/promo/stores/reel/gen2/tonewood-tablet-home.jpg', device: 'tablet', color: '#5E2A63' },
+    { img: '/promo/stores/reel/gen2/petal-and-post-phone-home.jpg', device: 'phone', color: '#D63BC0' },
   ];
   const PROMO_REEL_STROBE = [{ device: 'desktop', color: '#5B8DEF', v: 0 }, { device: 'tablet', color: '#EF6F8E', v: 1 }, { device: 'phone', color: '#3DBE8B', v: 2 }, { device: 'desktop', color: '#F2A541', v: 0 }, { device: 'tablet', color: '#9B7BEA', v: 1 }, { device: 'phone', color: '#2BB3C9', v: 2 }, { device: 'desktop', color: '#E8644A', v: 0 }, { device: 'tablet', color: '#C9A227', v: 1 }, { device: 'phone', color: '#6C7A89', v: 2 }, { device: 'desktop', color: '#F07ACB', v: 0 }, { device: 'tablet', color: '#4FA3E0', v: 1 }, { device: 'phone', color: '#8BC34A', v: 2 }, { device: 'desktop', color: '#FF8A65', v: 0 }, { device: 'tablet', color: '#7E57C2', v: 1 }, { device: 'phone', color: '#26A69A', v: 2 }, { device: 'desktop', color: '#EC407A', v: 0 }, { device: 'tablet', color: '#FFCA28', v: 1 }, { device: 'phone', color: '#5C6BC0', v: 2 }, { device: 'desktop', color: '#66BB6A', v: 0 }, { device: 'tablet', color: '#AB47BC', v: 1 }, { device: 'phone', color: '#29B6F6', v: 2 }, { device: 'desktop', color: '#FFA726', v: 0 }];
   function promoBackOut(u) { const c1 = 1.5; const c3 = c1 + 1; return 1 + c3 * (u - 1) ** 3 + c1 * (u - 1) ** 2; }
@@ -4853,7 +4854,7 @@
 
   function releaseSpeechMouth() {
     if (speechMouthHold) {
-      speechMouthHold.mesh.morphTargetInfluences = speechMouthHold.original;
+      speechMouthHold.holds.forEach((hold) => { hold.mesh.morphTargetInfluences = hold.original; });
       speechMouthHold = null;
     }
     if (!speechMouthArmed) return;
@@ -4861,30 +4862,22 @@
     setOpeningAvatarAction('idle_neutral');
   }
 
+  // Gen 2.0: the face is three meshes (head, mouth, teeth) sharing the mouth shapes, and D is the open one (A is closed)
   function pinMouth(mesh) {
-    const dict = mesh.morphTargetDictionary || {};
-    const openNames = ['A', 'smile'];
-    const openIndexes = openNames.map((name) => dict[name]).filter((index) => index != null);
-    const original = mesh.morphTargetInfluences;
-    if (!original || !openIndexes.length) return false;
-    const proxy = new Proxy(original, {
-      set(target, prop, value) {
-        const index = Number(prop);
-        if (openIndexes.includes(index)) {
-          openIndexes.forEach((openIndex) => {
-            target[openIndex] = 1;
-          });
-          return true;
-        }
-        target[prop] = value;
-        return true;
-      },
+    const faces = [];
+    let root = mesh;
+    while (root.parent) root = root.parent;
+    root.traverse((node) => { if (node.morphTargetInfluences && node.morphTargetDictionary?.D != null) faces.push(node); });
+    if (!faces.length) return false;
+    const holds = faces.map((face) => {
+      const open = face.morphTargetDictionary.D;
+      const original = face.morphTargetInfluences;
+      const proxy = new Proxy(original, { set(target, prop, value) { target[prop] = Number(prop) === open ? 0.9 : value; return true; } });
+      original[open] = 0.9;
+      face.morphTargetInfluences = proxy;
+      return { mesh: face, original };
     });
-    openIndexes.forEach((index) => {
-      original[index] = 1;
-    });
-    mesh.morphTargetInfluences = proxy;
-    speechMouthHold = { mesh, original, proxy };
+    speechMouthHold = { mesh, holds, proxy: mesh.morphTargetInfluences };
     return true;
   }
 
@@ -7719,6 +7712,13 @@
       return {
         model: PROMO_BIZMIS_AVATAR_MODEL_URL,
         meshColors: PROMO_BIZMIS_MESH_COLORS,
+        // Gen 2.0: without these the clerk loses its hoodie, earring and smile whenever its look is applied again
+        clothes: PROMO_BIZMIS_LOOK.clothes,
+        accessories: PROMO_BIZMIS_LOOK.accessories,
+        restingMouth: PROMO_BIZMIS_LOOK.restingMouth,
+        skinColor: PROMO_BIZMIS_LOOK.skinColor,
+        hairColor: PROMO_BIZMIS_LOOK.hairColor,
+        eyeColor: PROMO_BIZMIS_LOOK.eyeColor,
         stamp: document.documentElement.getAttribute('data-promo-bizmis-stamp'),
         stampScale: PROMO_BIZMIS_STAMP_SCALE,
         stampOffsetX: PROMO_BIZMIS_STAMP_OFFSET_X,

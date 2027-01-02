@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Tento prototyp hlasového chatu má len ukázať samotný koncept a nepredstavuje výslednú kvalitu riešenia ani produktu. Môže dochádzať k oneskoreniam, chybám a ďalším problémom.<br/>Hlavné funkcie: <strong>Samostatná navigácia po webe</strong>, <strong>Zvýrazňovanie textu</strong> a <strong>Vypĺňanie formulárov</strong>."
   },
-  "GREETING": {
-    "1": "Dobrý deň! Vitajte v hlasovom chate. S čím vám dnes môžem pomôcť?",
-    "2": "Zdravím vás! Som tu pre vás so všetkým, čo budete potrebovať.",
-    "3": "Vitajte! S čím vám dnes môžem poslúžiť?",
-    "4": "Som tu pre vás! Povedzte mi, čo hľadáte, a urobím, čo bude v mojich silách.",
-    "5": "Hlasový asistent k službám! S čím vám pomôžem?",
-    "DEFAULT": "Dobrý deň! Čo pre vás dnes môžem urobiť?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Dobrý deň, som {{agentName}} z {{storeName}}. S čím vám dnes môžem pomôcť?",
+    "AGENT": "Dobrý deň, som {{agentName}}. S čím vám dnes môžem pomôcť?",
+    "STORE": "Vitajte v {{storeName}}! S čím vám dnes môžem pomôcť?",
+    "NEUTRAL": "Dobrý deň! S čím vám dnes môžem pomôcť?"
   },
   "RESUME_GREETING": {
     "1": "Tak som späť! Nadviažeme tam, kde sme skončili.",
@@ -32,11 +30,6 @@
     "3": "Stále som tu! Na čo sme sa to pozerali?",
     "DEFAULT": "Tak kde sme to skončili?"
   },
-  "FEEDBACK_TITLE": "Ako sa vám hovorilo?",
-  "FEEDBACK_THUMBS_UP": "Dobré",
-  "FEEDBACK_THUMBS_DOWN": "Mohlo byť lepšie",
-  "FEEDBACK_ERROR": "Spätnú väzbu sa nepodarilo odoslať",
-  "FEEDBACK_SUCCESS": "Ďakujeme za spätnú väzbu!",
   "ERROR_GENERIC": "Hlasový chat sa nepodarilo spustiť",
   "MOBILE_TAP_AVATAR_TO_START": "Ťuknite a hovorte",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Pripájam...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Ukončiť hlas",
   "CHAT_CALL_START": "Spustiť hlasový chat",
   "CHAT_CALL_END": "Zavesiť",
+  "CHAT_VOICE_ON": "Hlas zapnutý",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Hovorte alebo napíšte správu",
   "CHAT_LAUNCHER_TITLE": "Začať písaný chat",
   "CHAT_NEW_SESSION": "Nová relácia",
   "CHAT_HIDE_PANEL": "Späť na avatara",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Tento jazyk nie je v hlasovom chate podporovaný."
+  "LANGUAGE_NOT_SUPPORTED": "Tento jazyk nie je v hlasovom chate podporovaný.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Vyhľadajte alebo sa opýtajte: {{agentName}}",
+    "ASK_BUTTON": "Opýtať sa: {{agentName}}",
+    "CLOSE": "Zavrieť vyhľadávanie",
+    "NO_MATCHES": "Žiadne presné zhody. Stlačte Enter a {{agentName}} to vyhľadá.",
+    "SEE_ALL": "Zobraziť všetky výsledky pre „{{query}}“"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Odtiaľto sa k vášmu obchodu nedostanem. Vyskúšajte ma v Preview."
 }

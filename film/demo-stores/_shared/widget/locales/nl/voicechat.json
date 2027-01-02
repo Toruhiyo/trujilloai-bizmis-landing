@@ -18,13 +18,11 @@
     "TITLE": "Proof of Concept",
     "MESSAGE": "Deze spraakchat is een prototype dat alleen het concept laat zien en niet de uiteindelijke kwaliteit van een oplossing of product weergeeft. Vertraging, bugs en andere problemen kunnen voorkomen.<br/>Belangrijkste functies: <strong>Zelfstandig navigeren op de site</strong>, <strong>Tekst markeren</strong> en <strong>Formulieren invullen</strong>."
   },
-  "GREETING": {
-    "1": "Hallo! Welkom bij de spraakchat. Waarmee kan ik je vandaag helpen?",
-    "2": "Hoi! Ik sta voor je klaar, waar je ook mee zit.",
-    "3": "Goedendag! Waarmee kan ik je van dienst zijn?",
-    "4": "Welkom! Zeg maar wat je nodig hebt, dan help ik je verder.",
-    "5": "Je spraakassistent staat klaar. Ik help je graag!",
-    "DEFAULT": "Hallo! Waar kan ik je mee helpen?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Hoi, ik ben {{agentName}} van {{storeName}}. Waarmee kan ik je vandaag helpen?",
+    "AGENT": "Hoi, ik ben {{agentName}}. Waarmee kan ik je vandaag helpen?",
+    "STORE": "Welkom bij {{storeName}}! Waarmee kan ik je vandaag helpen?",
+    "NEUTRAL": "Hoi! Waarmee kan ik je vandaag helpen?"
   },
   "RESUME_GREETING": {
     "1": "Hé, ik ben er weer! We gaan verder waar we gebleven waren.",
@@ -32,11 +30,6 @@
     "3": "Ik ben er nog! Waar waren we naar aan het kijken?",
     "DEFAULT": "Zo, waar waren we?"
   },
-  "FEEDBACK_TITLE": "Hoe was het?",
-  "FEEDBACK_THUMBS_UP": "Goed",
-  "FEEDBACK_THUMBS_DOWN": "Kan beter",
-  "FEEDBACK_ERROR": "Feedback niet verzonden",
-  "FEEDBACK_SUCCESS": "Bedankt voor je feedback!",
   "ERROR_GENERIC": "Spraakchat kon niet starten",
   "MOBILE_TAP_AVATAR_TO_START": "Tik en praat",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Verbinden ...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Spraak stoppen",
   "CHAT_CALL_START": "Spraakchat starten",
   "CHAT_CALL_END": "Ophangen",
+  "CHAT_VOICE_ON": "Spraak aan",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Praat, of typ een bericht",
   "CHAT_LAUNCHER_TITLE": "Chat starten",
   "CHAT_NEW_SESSION": "Nieuwe sessie",
   "CHAT_HIDE_PANEL": "Terug naar avatar",
@@ -105,6 +100,8 @@
   "USE_TEXT_CHAT": "Chat gebruiken",
   "OR": "OF",
   "MIC_BLOCKED_HINT": "Sta de microfoon toe in de paginarechten",
+  "MIC_POLICY_HINT": "De microfoon kan op deze pagina niet worden gebruikt",
+  "DEGRADED_VOICE_POLICY_HINT": "De microfoon kan op deze pagina niet worden gebruikt. Typ maar - ik blijf hardop praten.",
   "MIC_OS_BLOCKED_HINT": "Sta de microfoon toe in je apparaatinstellingen",
   "CONTROLS": {
     "MICROPHONE": {
@@ -236,5 +233,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Deze taal wordt niet ondersteund in de spraakchat."
+  "LANGUAGE_NOT_SUPPORTED": "Deze taal wordt niet ondersteund in de spraakchat.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Zoek of vraag {{agentName}} iets",
+    "ASK_BUTTON": "Vraag het {{agentName}}",
+    "CLOSE": "Zoeken sluiten",
+    "NO_MATCHES": "Geen exacte resultaten. Druk op Enter en {{agentName}} zoekt het voor je op.",
+    "SEE_ALL": "Alle resultaten voor ‘{{query}}’ bekijken"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Vanaf hier kan ik je winkel niet bereiken. Probeer me in Preview."
 }

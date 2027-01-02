@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Aquest prototip de xat de veu només té com a propòsit mostrar el concepte i no representa la qualitat final d'una solució o producte. Poden ocórrer retards, errors i altres problemes.<br/>Característiques clau: <strong>Navegació web autònoma</strong>, <strong>Ressaltat de text</strong> i <strong>Emplenament de formularis</strong>."
   },
-  "GREETING": {
-    "1": "Hola! Benvingut al xat de veu. Com et puc ajudar avui?",
-    "2": "Hola! Sóc aquí per ajudar-te amb el que necessitis.",
-    "3": "Salutacions! Com et puc ajudar avui?",
-    "4": "Benvingut! Explica'm què necessites i faré el possible per ajudar-te.",
-    "5": "Assistent de veu al teu servei! Llest per ajudar!",
-    "DEFAULT": "Hola! Què voldries avui?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Hola! Soc {{agentName}}, de {{storeName}}. En què et puc ajudar avui?",
+    "AGENT": "Hola! Soc {{agentName}}. En què et puc ajudar avui?",
+    "STORE": "Benvingut a {{storeName}}! En què et puc ajudar avui?",
+    "NEUTRAL": "Hola! En què et puc ajudar avui?"
   },
   "RESUME_GREETING": {
     "1": "Ei, ja sóc aquí! Continuem on ho vam deixar.",
@@ -32,11 +30,6 @@
     "3": "Encara sóc aquí! Què estàvem mirant?",
     "DEFAULT": "Bé, per on anàvem?"
   },
-  "FEEDBACK_TITLE": "Com ha estat la teva experiència?",
-  "FEEDBACK_THUMBS_UP": "Bona",
-  "FEEDBACK_THUMBS_DOWN": "Podria millorar",
-  "FEEDBACK_ERROR": "No s'ha pogut enviar el comentari",
-  "FEEDBACK_SUCCESS": "Gràcies pel teu comentari!",
   "ERROR_GENERIC": "No s'ha pogut iniciar el xat de veu",
   "MOBILE_TAP_AVATAR_TO_START": "Toca i parla",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Connectant...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Finalitza la veu",
   "CHAT_CALL_START": "Inicia el xat de veu",
   "CHAT_CALL_END": "Penja",
+  "CHAT_VOICE_ON": "Veu activada",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Parla o escriu un missatge",
   "CHAT_LAUNCHER_TITLE": "Inicia un xat escrit",
   "CHAT_NEW_SESSION": "Nova sessió",
   "CHAT_HIDE_PANEL": "Torna a l'avatar",
@@ -105,6 +100,8 @@
   "USE_TEXT_CHAT": "Usar xat de text",
   "OR": "O",
   "MIC_BLOCKED_HINT": "Permet el micro als permisos de la pàgina",
+  "MIC_POLICY_HINT": "El micro no es pot fer servir en aquesta pàgina",
+  "DEGRADED_VOICE_POLICY_HINT": "El micro no es pot fer servir en aquesta pàgina. Escriu-me; seguiré parlant en veu alta.",
   "MIC_OS_BLOCKED_HINT": "Permet el micro a la configuració del dispositiu",
   "CONTROLS": {
     "MICROPHONE": {
@@ -236,5 +233,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Idioma no suportat pel xat de veu."
+  "LANGUAGE_NOT_SUPPORTED": "Idioma no suportat pel xat de veu.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Cerca o pregunta a {{agentName}} el que vulguis",
+    "ASK_BUTTON": "Pregunta a {{agentName}}",
+    "CLOSE": "Tanca la cerca",
+    "NO_MATCHES": "Cap coincidència exacta. Prem Retorn i {{agentName}} ho buscarà.",
+    "SEE_ALL": "Mostra tots els resultats de “{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Des d'aquí no arribo a la teva botiga. Prova'm a Preview."
 }

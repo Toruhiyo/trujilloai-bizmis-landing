@@ -18,13 +18,11 @@
     "TITLE": "Purwarupa Konsep",
     "MESSAGE": "Purwarupa obrolan suara ini hanya untuk memperlihatkan konsepnya dan tidak mewakili kualitas akhir sebuah solusi atau produk. Keterlambatan, bug, dan masalah lain bisa saja terjadi.<br/>Fitur utama: <strong>Navigasi web otomatis</strong>, <strong>Penyorotan teks</strong>, dan <strong>Pengisian formulir</strong>."
   },
-  "GREETING": {
-    "1": "Halo! Selamat datang di obrolan suara. Ada yang bisa aku bantu hari ini?",
-    "2": "Hai! Aku di sini untuk bantu apa pun yang kamu butuhkan.",
-    "3": "Halo! Apa yang bisa aku bantu sekarang?",
-    "4": "Selamat datang! Bilang saja apa yang kamu cari, aku bantu sebisaku.",
-    "5": "Asisten suara siap membantu! Tinggal bilang saja!",
-    "DEFAULT": "Halo! Lagi cari apa hari ini?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Halo, saya {{agentName}} dari {{storeName}}. Ada yang bisa saya bantu hari ini?",
+    "AGENT": "Halo, saya {{agentName}}. Ada yang bisa saya bantu hari ini?",
+    "STORE": "Selamat datang di {{storeName}}! Ada yang bisa saya bantu hari ini?",
+    "NEUTRAL": "Halo! Ada yang bisa saya bantu hari ini?"
   },
   "RESUME_GREETING": {
     "1": "Aku balik lagi! Kita lanjut dari tadi ya.",
@@ -32,11 +30,6 @@
     "3": "Masih di sini! Tadi kita lagi lihat apa ya?",
     "DEFAULT": "Nah, tadi sampai mana ya?"
   },
-  "FEEDBACK_TITLE": "Bagaimana pengalamanmu?",
-  "FEEDBACK_THUMBS_UP": "Bagus",
-  "FEEDBACK_THUMBS_DOWN": "Perlu diperbaiki",
-  "FEEDBACK_ERROR": "Masukan gagal dikirim",
-  "FEEDBACK_SUCCESS": "Terima kasih atas masukanmu!",
   "ERROR_GENERIC": "Obrolan suara tidak bisa dimulai",
   "MOBILE_TAP_AVATAR_TO_START": "Ketuk & bicara",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Menyambungkan...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Akhiri suara",
   "CHAT_CALL_START": "Mulai obrolan suara",
   "CHAT_CALL_END": "Akhiri panggilan",
+  "CHAT_VOICE_ON": "Suara aktif",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Bicara, atau ketik pesan",
   "CHAT_LAUNCHER_TITLE": "Mulai obrolan teks",
   "CHAT_NEW_SESSION": "Sesi baru",
   "CHAT_HIDE_PANEL": "Kembali ke avatar",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Bahasa ini belum didukung untuk obrolan suara."
+  "LANGUAGE_NOT_SUPPORTED": "Bahasa ini belum didukung untuk obrolan suara.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Cari atau tanyakan apa saja kepada {{agentName}}",
+    "ASK_BUTTON": "Tanya {{agentName}}",
+    "CLOSE": "Tutup pencarian",
+    "NO_MATCHES": "Tidak ada hasil yang persis sama. Tekan Enter dan {{agentName}} akan mencarinya.",
+    "SEE_ALL": "Lihat semua hasil untuk “{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Dari sini saya tidak bisa menjangkau toko Anda. Coba saya di Preview."
 }

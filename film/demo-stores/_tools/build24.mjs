@@ -135,6 +135,7 @@ ${hero(b, meta)}
 <div class="tap"></div>
 <div id="bizmis-avatar-embed" class="bizmis-avatar-widget-root" style="position:fixed;z-index:9999;bottom:20px;right:20px"></div>
 <script>window.__STORE=${JSON.stringify({ slug: b.slug, device: d, question: b.question, avatar: b.avatar, primary: b.color, theme: b.theme || b.color, mode: 'light', home: true, stamp: 'img/stamp.png' })};</script>
+<script src="/_shared/gen2.js"></script>
 <script src="/_shared/widget/avatar-widget.js"></script>
 <script src="/_shared/store24.js"></script>
 </body></html>`;

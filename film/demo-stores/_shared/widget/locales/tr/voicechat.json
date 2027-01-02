@@ -18,13 +18,11 @@
     "TITLE": "Konsept denemesi",
     "MESSAGE": "Bu sesli sohbet prototipinin amacı yalnızca konsepti göstermektir; nihai bir çözümün ya da ürünün kalitesini yansıtmaz. Gecikmeler, hatalar ve başka sorunlar yaşanabilir.<br/>Öne çıkan özellikler: <strong>Otomatik site içi gezinme</strong>, <strong>Metin vurgulama</strong> ve <strong>Form doldurma</strong>."
   },
-  "GREETING": {
-    "1": "Merhaba! Sesli sohbete hoş geldiniz. Bugün size nasıl yardımcı olabilirim?",
-    "2": "Merhaba! İhtiyacınız olan her konuda buradayım.",
-    "3": "Selam! Bugün size nasıl yardımcı olabilirim?",
-    "4": "Hoş geldiniz! Ne aradığınızı söyleyin, elimden gelenin en iyisini yapayım.",
-    "5": "Sesli asistanınız hizmetinizde! Yardıma hazırım!",
-    "DEFAULT": "Merhaba! Bugün ne bakmıştınız?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Merhaba, ben {{storeName}}'den {{agentName}}. Bugün size nasıl yardımcı olabilirim?",
+    "AGENT": "Merhaba, ben {{agentName}}. Bugün size nasıl yardımcı olabilirim?",
+    "STORE": "{{storeName}}'e hoş geldiniz! Bugün size nasıl yardımcı olabilirim?",
+    "NEUTRAL": "Merhaba! Bugün size nasıl yardımcı olabilirim?"
   },
   "RESUME_GREETING": {
     "1": "Geri döndüm! Kaldığımız yerden devam edelim.",
@@ -32,11 +30,6 @@
     "3": "Hâlâ buradayım! Neye bakıyorduk?",
     "DEFAULT": "Peki, nerede kalmıştık?"
   },
-  "FEEDBACK_TITLE": "Deneyiminiz nasıldı?",
-  "FEEDBACK_THUMBS_UP": "İyiydi",
-  "FEEDBACK_THUMBS_DOWN": "Daha iyi olabilir",
-  "FEEDBACK_ERROR": "Geri bildirim gönderilemedi",
-  "FEEDBACK_SUCCESS": "Geri bildiriminiz için teşekkürler!",
   "ERROR_GENERIC": "Sesli sohbet başlatılamadı",
   "MOBILE_TAP_AVATAR_TO_START": "Dokun ve konuş",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Bağlanıyor...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Sesi bitir",
   "CHAT_CALL_START": "Sesli sohbeti başlat",
   "CHAT_CALL_END": "Aramayı bitir",
+  "CHAT_VOICE_ON": "Ses açık",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Konuşun veya mesaj yazın",
   "CHAT_LAUNCHER_TITLE": "Yazılı sohbet başlat",
   "CHAT_NEW_SESSION": "Yeni oturum",
   "CHAT_HIDE_PANEL": "Avatara dön",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Bu dil sesli sohbette desteklenmiyor."
+  "LANGUAGE_NOT_SUPPORTED": "Bu dil sesli sohbette desteklenmiyor.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Arayın veya {{agentName}} ile konuşun",
+    "ASK_BUTTON": "{{agentName}}'a sor",
+    "CLOSE": "Aramayı kapat",
+    "NO_MATCHES": "Tam eşleşme yok. Enter'a basın, {{agentName}} sizin için arasın.",
+    "SEE_ALL": "“{{query}}” için tüm sonuçları gör"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Buradan mağazanıza ulaşamıyorum. Beni Preview'da deneyin."
 }

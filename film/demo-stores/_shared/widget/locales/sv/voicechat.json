@@ -18,13 +18,11 @@
     "TITLE": "Proof of Concept",
     "MESSAGE": "Den här röstchatten är en prototyp som bara ska visa konceptet och motsvarar inte den slutliga kvaliteten på en lösning eller produkt. Fördröjningar, buggar och andra problem kan förekomma.<br/>Viktiga funktioner: <strong>Självständig navigering på webben</strong>, <strong>Markering av text</strong> och <strong>Ifyllning av formulär</strong>."
   },
-  "GREETING": {
-    "1": "Hej! Välkommen till röstchatten. Vad kan jag hjälpa dig med i dag?",
-    "2": "Hej där! Jag finns här och hjälper dig med det du behöver.",
-    "3": "God dag! Vad kan jag stå till tjänst med i dag?",
-    "4": "Välkommen! Säg vad du behöver, så hjälper jag dig.",
-    "5": "Din röstassistent är på plats. Jag hjälper gärna till!",
-    "DEFAULT": "Hej! Vad kan jag hjälpa till med i dag?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Hej, jag heter {{agentName}} och är från {{storeName}}. Vad kan jag hjälpa till med i dag?",
+    "AGENT": "Hej, jag heter {{agentName}}. Vad kan jag hjälpa till med i dag?",
+    "STORE": "Välkommen till {{storeName}}! Vad kan jag hjälpa till med i dag?",
+    "NEUTRAL": "Hej! Vad kan jag hjälpa till med i dag?"
   },
   "RESUME_GREETING": {
     "1": "Hej, jag är tillbaka! Vi fortsätter där vi slutade.",
@@ -32,11 +30,6 @@
     "3": "Jag är kvar! Vad var det vi tittade på?",
     "DEFAULT": "Nå, var var vi?"
   },
-  "FEEDBACK_TITLE": "Hur var din upplevelse?",
-  "FEEDBACK_THUMBS_UP": "Bra",
-  "FEEDBACK_THUMBS_DOWN": "Kan bli bättre",
-  "FEEDBACK_ERROR": "Feedbacken skickades inte",
-  "FEEDBACK_SUCCESS": "Tack för din feedback!",
   "ERROR_GENERIC": "Röstchatten kunde inte starta",
   "MOBILE_TAP_AVATAR_TO_START": "Tryck och prata",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Ansluter ...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Avsluta röst",
   "CHAT_CALL_START": "Starta röstchatt",
   "CHAT_CALL_END": "Lägg på",
+  "CHAT_VOICE_ON": "Röst på",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Prata, eller skriv ett meddelande",
   "CHAT_LAUNCHER_TITLE": "Starta en chatt",
   "CHAT_NEW_SESSION": "Ny session",
   "CHAT_HIDE_PANEL": "Tillbaka till avataren",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Språket stöds inte i röstchatten."
+  "LANGUAGE_NOT_SUPPORTED": "Språket stöds inte i röstchatten.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Sök eller fråga {{agentName}} vad som helst",
+    "ASK_BUTTON": "Fråga {{agentName}}",
+    "CLOSE": "Stäng sökningen",
+    "NO_MATCHES": "Inga exakta träffar. Tryck Enter så letar {{agentName}} efter det.",
+    "SEE_ALL": "Visa alla resultat för ”{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Härifrån når jag inte din butik. Testa mig i Preview."
 }

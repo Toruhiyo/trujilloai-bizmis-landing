@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Ta prototip glasovnega klepeta je namenjen zgolj prikazu koncepta in ne predstavlja končne kakovosti rešitve ali izdelka. Pojavijo se lahko zakasnitve, napake in druge težave.<br/>Ključne zmožnosti: <strong>Samostojna navigacija po spletu</strong>, <strong>Označevanje besedila</strong> in <strong>Izpolnjevanje obrazcev</strong>."
   },
-  "GREETING": {
-    "1": "Pozdravljeni! Dobrodošli v glasovnem klepetu. Kako vam lahko danes pomagam?",
-    "2": "Živjo! Tu sem, da vam pomagam pri čemer koli potrebujete.",
-    "3": "Pozdravljeni! S čim vam lahko danes postrežem?",
-    "4": "Dobrodošli! Povejte, kaj iščete, in potrudil se bom pomagati.",
-    "5": "Glasovni pomočnik vam je na voljo!",
-    "DEFAULT": "Pozdravljeni! Kaj vas zanima danes?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Pozdravljeni, sem {{agentName}} iz {{storeName}}. Kako vam lahko danes pomagam?",
+    "AGENT": "Pozdravljeni, sem {{agentName}}. Kako vam lahko danes pomagam?",
+    "STORE": "Dobrodošli v {{storeName}}! Kako vam lahko danes pomagam?",
+    "NEUTRAL": "Pozdravljeni! Kako vam lahko danes pomagam?"
   },
   "RESUME_GREETING": {
     "1": "Hej, spet sem tu! Nadaljujva, kjer sva ostala.",
@@ -32,11 +30,6 @@
     "3": "Še vedno tu! Kaj sva si ogledovala?",
     "DEFAULT": "Kje sva ostala?"
   },
-  "FEEDBACK_TITLE": "Kakšna je bila vaša izkušnja?",
-  "FEEDBACK_THUMBS_UP": "Dobra",
-  "FEEDBACK_THUMBS_DOWN": "Lahko bi bilo bolje",
-  "FEEDBACK_ERROR": "Mnenja ni bilo mogoče poslati",
-  "FEEDBACK_SUCCESS": "Hvala za vaše mnenje!",
   "ERROR_GENERIC": "Glasovnega klepeta ni bilo mogoče zagnati",
   "MOBILE_TAP_AVATAR_TO_START": "Tapnite in govorite",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Povezovanje...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Izklopi glas",
   "CHAT_CALL_START": "Začni glasovni klepet",
   "CHAT_CALL_END": "Prekini klic",
+  "CHAT_VOICE_ON": "Glas vklopljen",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Govorite ali napišite sporočilo",
   "CHAT_LAUNCHER_TITLE": "Začnite pisni klepet",
   "CHAT_NEW_SESSION": "Nova seja",
   "CHAT_HIDE_PANEL": "Nazaj na avatarja",
@@ -236,5 +231,12 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Ta jezik v glasovnem klepetu ni podprt."
+  "LANGUAGE_NOT_SUPPORTED": "Ta jezik v glasovnem klepetu ni podprt.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Iščite ali vprašajte: {{agentName}}",
+    "ASK_BUTTON": "Vprašaj: {{agentName}}",
+    "CLOSE": "Zapri iskanje",
+    "NO_MATCHES": "Ni natančnih zadetkov. Pritisnite Enter in {{agentName}} bo poiskal.",
+    "SEE_ALL": "Prikaži vse rezultate za »{{query}}«"
+  }
 }

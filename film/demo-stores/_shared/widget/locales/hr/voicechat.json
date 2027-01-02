@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Ovaj prototip glasovnog chata služi samo za prikaz same ideje i ne predstavlja konačnu kvalitetu rješenja ni proizvoda. Moguća su kašnjenja, pogreške i drugi problemi.<br/>Ključne mogućnosti: <strong>Samostalna navigacija web-stranicom</strong>, <strong>Isticanje teksta</strong> i <strong>Ispunjavanje obrazaca</strong>."
   },
-  "GREETING": {
-    "1": "Dobar dan! Dobro došli u glasovni chat. Kako vam mogu pomoći danas?",
-    "2": "Pozdrav! Tu sam da vam pomognem sa svime što vam treba.",
-    "3": "Dobro došli! Što vam mogu predložiti danas?",
-    "4": "Drago mi je da ste svratili! Recite mi što tražite i potrudit ću se pomoći.",
-    "5": "Glasovni asistent na usluzi! Kako vam mogu pomoći?",
-    "DEFAULT": "Dobar dan! Što tražite danas?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Bok, ja sam {{agentName}} iz {{storeName}}. Kako vam danas mogu pomoći?",
+    "AGENT": "Bok, ja sam {{agentName}}. Kako vam danas mogu pomoći?",
+    "STORE": "Dobro došli u {{storeName}}! Kako vam danas mogu pomoći?",
+    "NEUTRAL": "Bok! Kako vam danas mogu pomoći?"
   },
   "RESUME_GREETING": {
     "1": "Evo me natrag! Nastavimo gdje smo stali.",
@@ -32,11 +30,6 @@
     "3": "Još sam tu! Što smo ono gledali?",
     "DEFAULT": "Dakle, gdje smo ono stali?"
   },
-  "FEEDBACK_TITLE": "Kako vam se svidio razgovor?",
-  "FEEDBACK_THUMBS_UP": "Dobro",
-  "FEEDBACK_THUMBS_DOWN": "Može bolje",
-  "FEEDBACK_ERROR": "Povratna informacija nije poslana",
-  "FEEDBACK_SUCCESS": "Hvala vam na povratnoj informaciji!",
   "ERROR_GENERIC": "Glasovni chat nije se mogao pokrenuti",
   "MOBILE_TAP_AVATAR_TO_START": "Dodirnite i govorite",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Povezivanje...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Isključi glas",
   "CHAT_CALL_START": "Započni glasovni chat",
   "CHAT_CALL_END": "Prekini poziv",
+  "CHAT_VOICE_ON": "Glas uključen",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Govorite ili upišite poruku",
   "CHAT_LAUNCHER_TITLE": "Započnite pisani chat",
   "CHAT_NEW_SESSION": "Nova sesija",
   "CHAT_HIDE_PANEL": "Natrag na avatar",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Ovaj jezik nije podržan u glasovnom chatu."
+  "LANGUAGE_NOT_SUPPORTED": "Ovaj jezik nije podržan u glasovnom chatu.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Pretražite ili pitajte: {{agentName}}",
+    "ASK_BUTTON": "Pitaj: {{agentName}}",
+    "CLOSE": "Zatvori pretraživanje",
+    "NO_MATCHES": "Nema točnih podudaranja. Pritisnite Enter i {{agentName}} će to potražiti.",
+    "SEE_ALL": "Prikaži sve rezultate za „{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Odavde ne mogu do vaše trgovine. Isprobajte me u Previewu."
 }

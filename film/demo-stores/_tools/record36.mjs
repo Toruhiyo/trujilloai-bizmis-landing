@@ -2,6 +2,7 @@
 // v35: _shared/talk35.js makes the agent visibly talk over the loop (same 3.2 s, so the film's timing never moves).
 // v36: _shared/flair36.js draws the widget highlight natively, on the beats in _plan/flair36.json ({slug: {T, beats}}):
 // each clip may run longer than 3.2 s so the film can start it where its highlight lands on the card's own moment.
+// Gen 2.0 (2027-01): _shared/gen2.js dresses each store's clerk; clips go to reel/gen2.
 // node film/demo-stores/_tools/record36.mjs [slug,slug|all] [--stills]   (serve film/demo-stores on :8766 first)
 import { chromium } from '/Users/toruhiyo/Projects/Bizmis/trujilloai-bizmis-landing/node_modules/playwright/index.mjs';
 import fs from 'fs';
@@ -10,7 +11,7 @@ import { execFileSync } from 'child_process';
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
 // the film's reel clips in this repo (REEL_CUT names a new folder for a new cut, e.g. v37; the engine's
 // PROMO_REEL_STORES_V24 paths must then point at it)
-const OUT = new URL(`../../../public/promo/stores/reel/${process.env.REEL_CUT || 'v36'}`, import.meta.url).pathname;
+const OUT = new URL(`../../../public/promo/stores/reel/${process.env.REEL_CUT || 'gen2'}`, import.meta.url).pathname;
 const PLAN = JSON.parse(fs.readFileSync(new URL('../_plan/flair36.json', import.meta.url), 'utf8'));
 import { BRANDS as brands24 } from '../_spec/brands24.mjs';
 const brands = [...brands24, { slug: 'copperleaf', device: 'desktop' }];   // v36: the v23 Cookware run card, same native highlight
@@ -48,6 +49,9 @@ for (const b of brands) {
   await page.route('**/*', (r) => {
     const u = new URL(r.request().url());
     if (u.hostname === 'cdn.bizmis.ai' && u.pathname.startsWith('/widget/locales/')) return r.fulfill({ path: `${ROOT}/_shared/widget${u.pathname.slice(7)}` });
+    // Gen 2.0: characters, clothes and accessories come from the CDN, and the hoodie is the film's own (see film/README.md)
+    if (/\/avatars\/v2\/models\/clothes\/(low\/)?hoodie\.glb$/.test(u.pathname)) return r.fulfill({ path: `${ROOT}/../../public/promo/avatars/hoodie.glb`, headers: { 'access-control-allow-origin': '*', 'content-type': 'model/gltf-binary' } });
+    if (u.hostname === 'cdn.bizmis.ai' && u.pathname.startsWith('/common/avatars/')) return r.continue();
     if (['localhost', '127.0.0.1'].includes(u.hostname) || /^(data|blob):/.test(u.protocol) || /fonts\.(googleapis|gstatic)\.com/.test(u.hostname)) return r.continue();
     return r.abort();
   });
@@ -64,11 +68,11 @@ for (const b of brands) {
   await page.evaluate(() => window.__clock.freeze());
   const T = await page.evaluate(() => window.__T);
   const n = Math.round(T * FPS);
-  const dir = `${ROOT}/_frames/${b.slug}${SUF}-v36`;
+  const dir = `${ROOT}/_frames/${b.slug}${SUF}-gen2`;
   fs.rmSync(dir, { recursive: true, force: true });   // (the recorder's own scratch frames)
   fs.mkdirSync(dir, { recursive: true });
   const t0 = Date.now();
-  const picks = stills ? (plan.beats || []).flatMap((x) => [Math.round(x.at * FPS), Math.round((x.at + x.ms / 2000) * FPS)]).concat([0, n - 1]) : null;
+  const picks = stills ? [44, 46, 50, 57, 64, ...(plan.beats || []).flatMap((x) => [Math.round(x.at * FPS), Math.round((x.at + x.ms / 2000) * FPS)]), 0, n - 1] : null;
   for (let i = 0; i < n; i++) {
     await page.evaluate((t) => window.__frame(t), i / FPS);
     await page.evaluate((ms) => window.__clock.step(ms), 1000 / FPS);

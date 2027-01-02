@@ -18,13 +18,11 @@
     "TITLE": "Prototaip Konsep",
     "MESSAGE": "Prototaip sembang suara ini hanya untuk menunjukkan konsepnya dan tidak mewakili kualiti akhir sesuatu penyelesaian atau produk. Kelewatan, pepijat dan masalah lain mungkin berlaku.<br/>Ciri utama: <strong>Navigasi web automatik</strong>, <strong>Penyerlahan teks</strong> dan <strong>Pengisian borang</strong>."
   },
-  "GREETING": {
-    "1": "Helo! Selamat datang ke sembang suara. Apa yang boleh saya bantu hari ini?",
-    "2": "Hai! Saya di sini untuk bantu apa sahaja yang anda perlukan.",
-    "3": "Helo! Ada apa-apa yang boleh saya bantu sekarang?",
-    "4": "Selamat datang! Beritahu sahaja apa yang anda cari, saya cuba bantu sebaik mungkin.",
-    "5": "Pembantu suara di sini! Sedia membantu anda!",
-    "DEFAULT": "Helo! Apa yang anda cari hari ini?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Helo, saya {{agentName}} dari {{storeName}}. Apa yang boleh saya bantu hari ini?",
+    "AGENT": "Helo, saya {{agentName}}. Apa yang boleh saya bantu hari ini?",
+    "STORE": "Selamat datang ke {{storeName}}! Apa yang boleh saya bantu hari ini?",
+    "NEUTRAL": "Helo! Apa yang boleh saya bantu hari ini?"
   },
   "RESUME_GREETING": {
     "1": "Saya dah kembali! Jom sambung yang tadi.",
@@ -32,11 +30,6 @@
     "3": "Masih di sini! Tadi kita tengok apa ya?",
     "DEFAULT": "Jadi, kita sampai mana tadi?"
   },
-  "FEEDBACK_TITLE": "Bagaimana pengalaman anda?",
-  "FEEDBACK_THUMBS_UP": "Bagus",
-  "FEEDBACK_THUMBS_DOWN": "Boleh diperbaiki",
-  "FEEDBACK_ERROR": "Maklum balas gagal dihantar",
-  "FEEDBACK_SUCCESS": "Terima kasih atas maklum balas anda!",
   "ERROR_GENERIC": "Sembang suara tidak dapat dimulakan",
   "MOBILE_TAP_AVATAR_TO_START": "Ketik & bercakap",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Menyambung...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Tamat suara",
   "CHAT_CALL_START": "Mulakan sembang suara",
   "CHAT_CALL_END": "Tamatkan panggilan",
+  "CHAT_VOICE_ON": "Suara dihidupkan",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Bercakap, atau taip mesej",
   "CHAT_LAUNCHER_TITLE": "Mula sembang teks",
   "CHAT_NEW_SESSION": "Sesi baharu",
   "CHAT_HIDE_PANEL": "Kembali ke avatar",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Bahasa ini belum disokong untuk sembang suara."
+  "LANGUAGE_NOT_SUPPORTED": "Bahasa ini belum disokong untuk sembang suara.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Cari atau tanya {{agentName}} apa sahaja",
+    "ASK_BUTTON": "Tanya {{agentName}}",
+    "CLOSE": "Tutup carian",
+    "NO_MATCHES": "Tiada padanan tepat. Tekan Enter dan {{agentName}} akan mencarinya.",
+    "SEE_ALL": "Lihat semua hasil untuk “{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Dari sini saya tidak dapat mencapai kedai anda. Cuba saya dalam Preview."
 }

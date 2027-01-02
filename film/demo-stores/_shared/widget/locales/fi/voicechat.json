@@ -18,13 +18,11 @@
     "TITLE": "Proof of Concept",
     "MESSAGE": "Tämä äänichatin prototyyppi on tarkoitettu vain esittelemään ideaa, eikä se vastaa lopullisen ratkaisun tai tuotteen laatua. Viiveitä, virheitä ja muita ongelmia voi esiintyä.<br/>Tärkeimmät ominaisuudet: <strong>Itsenäinen liikkuminen sivustolla</strong>, <strong>Tekstin korostus</strong> ja <strong>Lomakkeiden täyttö</strong>."
   },
-  "GREETING": {
-    "1": "Hei! Tervetuloa äänichattiin. Miten voin auttaa sinua tänään?",
-    "2": "Moi! Olen täällä auttamassa kaikessa, mitä tarvitset.",
-    "3": "Päivää! Miten voin olla avuksi tänään?",
-    "4": "Tervetuloa! Kerro, mitä tarvitset, niin autan parhaani mukaan.",
-    "5": "Puheavustajasi on täällä. Autan mielelläni!",
-    "DEFAULT": "Hei! Mitä saisi olla tänään?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Hei, olen {{agentName}} kaupasta {{storeName}}. Miten voin auttaa tänään?",
+    "AGENT": "Hei, olen {{agentName}}. Miten voin auttaa tänään?",
+    "STORE": "Tervetuloa: {{storeName}}! Miten voin auttaa tänään?",
+    "NEUTRAL": "Hei! Miten voin auttaa tänään?"
   },
   "RESUME_GREETING": {
     "1": "Hei, olen taas täällä! Jatketaan siitä, mihin jäimme.",
@@ -32,11 +30,6 @@
     "3": "Olen yhä täällä! Mitä olimmekaan katsomassa?",
     "DEFAULT": "No niin, mihin jäimmekään?"
   },
-  "FEEDBACK_TITLE": "Millainen kokemus oli?",
-  "FEEDBACK_THUMBS_UP": "Hyvä",
-  "FEEDBACK_THUMBS_DOWN": "Voisi olla parempi",
-  "FEEDBACK_ERROR": "Palautteen lähetys ei onnistunut",
-  "FEEDBACK_SUCCESS": "Kiitos palautteestasi!",
   "ERROR_GENERIC": "Äänichatin käynnistys ei onnistunut",
   "MOBILE_TAP_AVATAR_TO_START": "Napauta ja puhu",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Yhdistetään ...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Lopeta puhe",
   "CHAT_CALL_START": "Aloita puhechat",
   "CHAT_CALL_END": "Katkaise puhelu",
+  "CHAT_VOICE_ON": "Ääni päällä",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Puhu tai kirjoita viesti",
   "CHAT_LAUNCHER_TITLE": "Aloita chat",
   "CHAT_NEW_SESSION": "Uusi istunto",
   "CHAT_HIDE_PANEL": "Takaisin avatariin",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Kieltä ei tueta äänichatissa."
+  "LANGUAGE_NOT_SUPPORTED": "Kieltä ei tueta äänichatissa.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Hae tai kysy mitä tahansa: {{agentName}}",
+    "ASK_BUTTON": "Kysy: {{agentName}}",
+    "CLOSE": "Sulje haku",
+    "NO_MATCHES": "Ei tarkkoja osumia. Paina Enter, niin {{agentName}} etsii sen.",
+    "SEE_ALL": "Näytä kaikki tulokset haulle ”{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Täältä en tavoita kauppaasi. Kokeile minua: avaa Preview."
 }

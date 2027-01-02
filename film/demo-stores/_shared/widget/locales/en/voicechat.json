@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "This voice chat prototype purpose is just to showcase the concept and it does not represent the final quality of a solution or product. Delays, bugs and other issues may occur.<br/>Key features: <strong>Autonomous web navigation</strong>, <strong>Text highlighting</strong> and <strong>Form filling</strong>."
   },
-  "GREETING": {
-    "1": "Hello! Welcome to the voice chat. How can I help you today?",
-    "2": "Hi there! I'm here to assist you with anything you need.",
-    "3": "Greetings! How may I assist you today?",
-    "4": "Welcome! Let me know what you need and I'll do my best to help.",
-    "5": "Voice assistant at your service! Ready to help!",
-    "DEFAULT": "Hello! What would you like today?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Hi, I'm {{agentName}} from {{storeName}}. How can I help you today?",
+    "AGENT": "Hi, I'm {{agentName}}. How can I help you today?",
+    "STORE": "Welcome to {{storeName}}! How can I help you today?",
+    "NEUTRAL": "Hi! How can I help you today?"
   },
   "RESUME_GREETING": {
     "1": "Hey, I'm back! Let's pick up where we left off.",
@@ -32,11 +30,6 @@
     "3": "Still here! What were we looking at?",
     "DEFAULT": "So, where were we?"
   },
-  "FEEDBACK_TITLE": "How was your experience?",
-  "FEEDBACK_THUMBS_UP": "Good",
-  "FEEDBACK_THUMBS_DOWN": "Could be better",
-  "FEEDBACK_ERROR": "Couldn't send feedback",
-  "FEEDBACK_SUCCESS": "Thank you for your feedback!",
   "ERROR_GENERIC": "Couldn't start voice chat",
   "MOBILE_TAP_AVATAR_TO_START": "Tap & talk",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Connecting...",
@@ -89,6 +82,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "End voice",
   "CHAT_CALL_START": "Start voice chat",
   "CHAT_CALL_END": "Hang up",
+  "CHAT_VOICE_ON": "Voice on",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Talk, or type a message",
   "CHAT_AVATAR_AUDIO_TOGGLE_ON": "Turn audio on",
   "CHAT_AVATAR_AUDIO_TOGGLE_OFF": "Turn audio off",
   "CHAT_LAUNCHER_TITLE": "Start a text chat",
@@ -131,6 +126,8 @@
   "USE_TEXT_CHAT": "Use text chat",
   "OR": "OR",
   "MIC_BLOCKED_HINT": "Allow mic in page permissions",
+  "MIC_POLICY_HINT": "The mic can't be used on this page",
+  "DEGRADED_VOICE_POLICY_HINT": "The mic can't be used on this page. Type to me instead - I'll still talk out loud.",
   "MIC_OS_BLOCKED_HINT": "Allow mic in device settings",
   "CONTROLS": {
     "MICROPHONE": {
@@ -262,5 +259,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Language not supported for voice chat."
+  "LANGUAGE_NOT_SUPPORTED": "Language not supported for voice chat.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Search or ask {{agentName}} anything",
+    "ASK_BUTTON": "Ask {{agentName}}",
+    "CLOSE": "Close search",
+    "NO_MATCHES": "No exact matches. Press Enter and {{agentName}} will look for it.",
+    "SEE_ALL": "See all results for “{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Here I can't reach your store. Try me in Preview."
 }

@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Ten prototyp czatu głosowego ma jedynie pokazać samą koncepcję i nie odzwierciedla docelowej jakości rozwiązania ani produktu. Mogą wystąpić opóźnienia, błędy i inne problemy.<br/>Kluczowe funkcje: <strong>Samodzielna nawigacja po stronie</strong>, <strong>Podświetlanie tekstu</strong> oraz <strong>Wypełnianie formularzy</strong>."
   },
-  "GREETING": {
-    "1": "Cześć! Witaj w czacie głosowym. W czym mogę dziś pomóc?",
-    "2": "Hej! Jestem tutaj i pomogę ci we wszystkim, czego potrzebujesz.",
-    "3": "Witaj! W czym mogę dziś służyć pomocą?",
-    "4": "Miło cię słyszeć! Powiedz, czego szukasz, a zrobię, co w mojej mocy.",
-    "5": "Asystent głosowy do usług! Chętnie pomogę!",
-    "DEFAULT": "Cześć! Czego dziś szukasz?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Cześć, jestem {{agentName}} z {{storeName}}. W czym mogę dziś pomóc?",
+    "AGENT": "Cześć, jestem {{agentName}}. W czym mogę dziś pomóc?",
+    "STORE": "Witamy w {{storeName}}! W czym mogę dziś pomóc?",
+    "NEUTRAL": "Cześć! W czym mogę dziś pomóc?"
   },
   "RESUME_GREETING": {
     "1": "Hej, już jestem! Wracamy do tego, co przerwaliśmy.",
@@ -32,11 +30,6 @@
     "3": "Wciąż tu jestem! Czemu się przyglądaliśmy?",
     "DEFAULT": "To na czym skończyliśmy?"
   },
-  "FEEDBACK_TITLE": "Jak ci się rozmawiało?",
-  "FEEDBACK_THUMBS_UP": "Dobrze",
-  "FEEDBACK_THUMBS_DOWN": "Mogło być lepiej",
-  "FEEDBACK_ERROR": "Nie udało się wysłać opinii",
-  "FEEDBACK_SUCCESS": "Dziękujemy za opinię!",
   "ERROR_GENERIC": "Nie udało się uruchomić czatu głosowego",
   "MOBILE_TAP_AVATAR_TO_START": "Dotknij i mów",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Łączenie...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Wyłącz głos",
   "CHAT_CALL_START": "Rozpocznij czat głosowy",
   "CHAT_CALL_END": "Zakończ połączenie",
+  "CHAT_VOICE_ON": "Głos włączony",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Mów lub napisz wiadomość",
   "CHAT_LAUNCHER_TITLE": "Rozpocznij czat tekstowy",
   "CHAT_NEW_SESSION": "Nowa sesja",
   "CHAT_HIDE_PANEL": "Wróć do awatara",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Ten język nie jest obsługiwany w czacie głosowym."
+  "LANGUAGE_NOT_SUPPORTED": "Ten język nie jest obsługiwany w czacie głosowym.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Wyszukaj lub zapytaj {{agentName}} o cokolwiek",
+    "ASK_BUTTON": "Zapytaj: {{agentName}}",
+    "CLOSE": "Zamknij wyszukiwanie",
+    "NO_MATCHES": "Brak dokładnych wyników. Naciśnij Enter, a {{agentName}} tego poszuka.",
+    "SEE_ALL": "Zobacz wszystkie wyniki dla „{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Stąd nie mam dostępu do Twojego sklepu. Wypróbuj mnie w Preview."
 }

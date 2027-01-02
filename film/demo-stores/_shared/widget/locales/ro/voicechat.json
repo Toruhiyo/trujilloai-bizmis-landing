@@ -18,13 +18,11 @@
     "TITLE": "Prototip demonstrativ",
     "MESSAGE": "Acest prototip de chat vocal are doar rolul de a demonstra conceptul și nu reprezintă calitatea finală a unei soluții sau a unui produs. Pot apărea întârzieri, erori și alte probleme.<br/>Funcții principale: <strong>Navigare web autonomă</strong>, <strong>Evidențierea textului</strong> și <strong>Completarea formularelor</strong>."
   },
-  "GREETING": {
-    "1": "Bună! Bine ați venit la chatul vocal. Cu ce vă pot ajuta astăzi?",
-    "2": "Bună! Sunt aici să vă ajut cu tot ce aveți nevoie.",
-    "3": "Bună ziua! Cu ce vă pot fi de folos astăzi?",
-    "4": "Bine ați venit! Spuneți-mi ce căutați și fac tot posibilul să vă ajut.",
-    "5": "Asistentul vocal, la dispoziția dumneavoastră! Gata să vă ajut!",
-    "DEFAULT": "Bună! Ce căutați astăzi?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Bună, sunt {{agentName}} de la {{storeName}}. Cu ce vă pot ajuta astăzi?",
+    "AGENT": "Bună, sunt {{agentName}}. Cu ce vă pot ajuta astăzi?",
+    "STORE": "Bine ați venit la {{storeName}}! Cu ce vă pot ajuta astăzi?",
+    "NEUTRAL": "Bună! Cu ce vă pot ajuta astăzi?"
   },
   "RESUME_GREETING": {
     "1": "Am revenit! Continuăm de unde am rămas.",
@@ -32,11 +30,6 @@
     "3": "Sunt tot aici! La ce ne uitam?",
     "DEFAULT": "Deci, unde rămăsesem?"
   },
-  "FEEDBACK_TITLE": "Cum a fost experiența dumneavoastră?",
-  "FEEDBACK_THUMBS_UP": "Bună",
-  "FEEDBACK_THUMBS_DOWN": "Se poate mai bine",
-  "FEEDBACK_ERROR": "Nu am putut trimite părerea",
-  "FEEDBACK_SUCCESS": "Vă mulțumim pentru părere!",
   "ERROR_GENERIC": "Nu am putut porni chatul vocal",
   "MOBILE_TAP_AVATAR_TO_START": "Atingeți și vorbiți",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Se conectează...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Oprire voce",
   "CHAT_CALL_START": "Începe chatul vocal",
   "CHAT_CALL_END": "Închide apelul",
+  "CHAT_VOICE_ON": "Voce activată",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Vorbiți sau scrieți un mesaj",
   "CHAT_LAUNCHER_TITLE": "Începeți un chat scris",
   "CHAT_NEW_SESSION": "Sesiune nouă",
   "CHAT_HIDE_PANEL": "Înapoi la avatar",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Limbă neacceptată pentru chatul vocal."
+  "LANGUAGE_NOT_SUPPORTED": "Limbă neacceptată pentru chatul vocal.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Caută sau întreabă-l pe {{agentName}}",
+    "ASK_BUTTON": "Întreabă-l pe {{agentName}}",
+    "CLOSE": "Închide căutarea",
+    "NO_MATCHES": "Nicio potrivire exactă. Apasă Enter și {{agentName}} va căuta.",
+    "SEE_ALL": "Vezi toate rezultatele pentru „{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "De aici nu am acces la magazinul dvs. Încercați-mă în Preview."
 }

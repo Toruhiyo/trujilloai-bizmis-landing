@@ -18,13 +18,11 @@
     "TITLE": "Pagpapakita ng Konsepto",
     "MESSAGE": "Layunin lang ng voice chat prototype na ito na ipakita ang konsepto, at hindi nito kinakatawan ang panghuling kalidad ng isang solusyon o produkto. Maaaring magkaroon ng pagkaantala, bug, at iba pang isyu.<br/>Mga pangunahing feature: <strong>Awtomatikong pag-navigate sa web</strong>, <strong>Pag-highlight ng teksto</strong>, at <strong>Pagsagot sa form</strong>."
   },
-  "GREETING": {
-    "1": "Kumusta! Maligayang pagdating sa voice chat. Ano ang maitutulong ko ngayon?",
-    "2": "Hi! Nandito ako para tulungan ka sa kahit anong kailangan mo.",
-    "3": "Magandang araw! Paano kita matutulungan ngayon?",
-    "4": "Welcome! Sabihin mo lang kung ano ang kailangan mo, gagawin ko ang makakaya ko.",
-    "5": "Voice assistant mo ito! Handang tumulong!",
-    "DEFAULT": "Kumusta! Ano ang hinahanap mo ngayon?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Kumusta, ako si {{agentName}} mula sa {{storeName}}. Paano kita matutulungan ngayon?",
+    "AGENT": "Kumusta, ako si {{agentName}}. Paano kita matutulungan ngayon?",
+    "STORE": "Maligayang pagdating sa {{storeName}}! Paano kita matutulungan ngayon?",
+    "NEUTRAL": "Kumusta! Paano kita matutulungan ngayon?"
   },
   "RESUME_GREETING": {
     "1": "Ayan, balik na ako! Ituloy natin ang pinag-uusapan.",
@@ -32,11 +30,6 @@
     "3": "Nandito pa rin ako! Ano nga ulit ang tinitingnan natin?",
     "DEFAULT": "Saan na nga ba tayo?"
   },
-  "FEEDBACK_TITLE": "Kumusta ang karanasan mo?",
-  "FEEDBACK_THUMBS_UP": "Maganda",
-  "FEEDBACK_THUMBS_DOWN": "Pwede pang bumuti",
-  "FEEDBACK_ERROR": "Hindi naipadala ang feedback",
-  "FEEDBACK_SUCCESS": "Salamat sa iyong feedback!",
   "ERROR_GENERIC": "Hindi masimulan ang voice chat",
   "MOBILE_TAP_AVATAR_TO_START": "I-tap at magsalita",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Kumokonekta...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Tapusin ang boses",
   "CHAT_CALL_START": "Simulan ang voice chat",
   "CHAT_CALL_END": "Tapusin ang tawag",
+  "CHAT_VOICE_ON": "Naka-on ang boses",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Magsalita, o mag-type ng mensahe",
   "CHAT_LAUNCHER_TITLE": "Mag-chat sa teksto",
   "CHAT_NEW_SESSION": "Bagong session",
   "CHAT_HIDE_PANEL": "Balik sa avatar",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Hindi pa suportado ang wikang ito sa voice chat."
+  "LANGUAGE_NOT_SUPPORTED": "Hindi pa suportado ang wikang ito sa voice chat.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Maghanap o magtanong kay {{agentName}}",
+    "ASK_BUTTON": "Tanungin si {{agentName}}",
+    "CLOSE": "Isara ang paghahanap",
+    "NO_MATCHES": "Walang eksaktong tugma. Pindutin ang Enter at hahanapin ito ni {{agentName}}.",
+    "SEE_ALL": "Tingnan ang lahat ng resulta para sa “{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Hindi ko maabot ang tindahan mo mula rito. Subukan mo ako sa Preview."
 }

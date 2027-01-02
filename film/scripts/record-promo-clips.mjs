@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');   // film/scripts -> the repo root
-const OUT_DIR = path.join(ROOT, 'public/promo');
+const OUT_DIR = process.env.PROMO_CLIPS_OUT || path.join(ROOT, 'public/promo');
 const FRAME_DIR = path.join(os.tmpdir(), 'promo-clip-rec');
 const BASE_URL = process.env.PROMO_FRAMES_URL || 'http://127.0.0.1:8080/';
 const FFMPEG = process.env.FFMPEG || 'ffmpeg';
@@ -162,6 +162,7 @@ async function recordDevice(browser, device) {
 
   // The page fades in after it loads; let it finish before the first shot.
   await page.waitForTimeout(1500);
+  let clerkWarm = false;
   for (const clip of clipsFor(device)) {
     const frames = path.join(FRAME_DIR, clip.key);
     fs.rmSync(frames, { recursive: true, force: true });
@@ -179,7 +180,9 @@ async function recordDevice(browser, device) {
         const box = bar.getBoundingClientRect();
         return box.width > 40 && box.height > 20;
       }, null, { timeout: 20000 }).catch(() => {});
-      await page.waitForTimeout(900);
+      // Gen 2.0: the widget shows a still picture first and crossfades to the live model; the first shot waits it out
+      await page.waitForTimeout(clerkWarm ? 1300 : 6000);
+      clerkWarm = true;
     } else {
       await page.waitForTimeout(40);
     }
@@ -225,7 +228,7 @@ async function recordDevice(browser, device) {
 
 async function main() {
   fs.mkdirSync(FRAME_DIR, { recursive: true });
-  const { chromium } = await import('/Users/toruhiyo/.npm/_npx/e41f203b7505f1fb/node_modules/playwright/index.mjs');
+  const { chromium } = await import('playwright');
   const browser = await chromium.launch({
     headless: true,
     channel: process.env.PROMO_FRAMES_CHANNEL || 'chrome',

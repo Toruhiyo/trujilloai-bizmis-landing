@@ -18,13 +18,11 @@
     "TITLE": "Prototípus",
     "MESSAGE": "Ennek a hangbeszélgetés-prototípusnak az egyetlen célja a koncepció bemutatása, nem tükrözi a végleges megoldás vagy termék minőségét. Késések, hibák és egyéb problémák előfordulhatnak.<br/>Fő funkciók: <strong>Önálló webes navigáció</strong>, <strong>Szövegkiemelés</strong> és <strong>Űrlapkitöltés</strong>."
   },
-  "GREETING": {
-    "1": "Üdvözlöm! Köszöntöm a hangbeszélgetésben. Miben segíthetek ma?",
-    "2": "Üdvözlöm! Itt vagyok, és bármiben szívesen segítek.",
-    "3": "Jó napot! Miben lehetek a segítségére?",
-    "4": "Üdvözlöm! Mondja el, mit keres, és mindent megteszek, hogy segítsek.",
-    "5": "A hangasszisztens a rendelkezésére áll! Segítek, amiben tudok!",
-    "DEFAULT": "Üdvözlöm! Mit keres ma?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Üdvözlöm, {{agentName}} vagyok a(z) {{storeName}} csapatából. Miben segíthetek ma?",
+    "AGENT": "Üdvözlöm, {{agentName}} vagyok. Miben segíthetek ma?",
+    "STORE": "Üdvözöljük a(z) {{storeName}} oldalán! Miben segíthetek ma?",
+    "NEUTRAL": "Üdvözlöm! Miben segíthetek ma?"
   },
   "RESUME_GREETING": {
     "1": "Visszatértem! Folytassuk ott, ahol abbahagytuk.",
@@ -32,11 +30,6 @@
     "3": "Még itt vagyok! Mit nézegettünk?",
     "DEFAULT": "Szóval, hol is tartottunk?"
   },
-  "FEEDBACK_TITLE": "Milyen volt az élmény?",
-  "FEEDBACK_THUMBS_UP": "Jó volt",
-  "FEEDBACK_THUMBS_DOWN": "Lehetne jobb",
-  "FEEDBACK_ERROR": "A visszajelzést nem sikerült elküldeni",
-  "FEEDBACK_SUCCESS": "Köszönjük a visszajelzést!",
   "ERROR_GENERIC": "A hangbeszélgetés nem indult el",
   "MOBILE_TAP_AVATAR_TO_START": "Koppintson és beszéljen",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Csatlakozás...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Hang befejezése",
   "CHAT_CALL_START": "Hangcsevegés indítása",
   "CHAT_CALL_END": "Hívás befejezése",
+  "CHAT_VOICE_ON": "Hang bekapcsolva",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Beszéljen, vagy írjon üzenetet",
   "CHAT_LAUNCHER_TITLE": "Írásos csevegés indítása",
   "CHAT_NEW_SESSION": "Új beszélgetés",
   "CHAT_HIDE_PANEL": "Vissza az avatarhoz",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Ez a nyelv nem támogatott a hangbeszélgetéshez."
+  "LANGUAGE_NOT_SUPPORTED": "Ez a nyelv nem támogatott a hangbeszélgetéshez.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Keressen, vagy kérdezze: {{agentName}}",
+    "ASK_BUTTON": "Kérdezze: {{agentName}}",
+    "CLOSE": "Keresés bezárása",
+    "NO_MATCHES": "Nincs pontos találat. Nyomja meg az Entert, és {{agentName}} megkeresi.",
+    "SEE_ALL": "Az összes találat ehhez: „{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Innen nem érem el az áruházát. Próbáljon ki a Preview-ban."
 }

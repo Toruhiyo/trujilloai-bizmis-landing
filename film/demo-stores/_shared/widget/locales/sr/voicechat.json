@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Овај прототип гласовног чета служи само да прикаже концепт и не представља коначни квалитет решења или производа. Могући су застоји, грешке и други проблеми.<br/>Кључне могућности: <strong>Аутономна навигација кроз сајт</strong>, <strong>Истицање текста</strong> и <strong>Попуњавање формулара</strong>."
   },
-  "GREETING": {
-    "1": "Здраво! Добро дошли у гласовни чет. Како могу да помогнем данас?",
-    "2": "Здраво! Ту сам за све што вам треба.",
-    "3": "Поздрав! Чиме могу да вам помогнем данас?",
-    "4": "Добро дошли! Реците ми шта тражите и потрудићу се да помогнем.",
-    "5": "Гласовни асистент вам је на располагању!",
-    "DEFAULT": "Здраво! Шта вас занима данас?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Здраво, ја сам {{agentName}} из {{storeName}}. Како могу да вам помогнем данас?",
+    "AGENT": "Здраво, ја сам {{agentName}}. Како могу да вам помогнем данас?",
+    "STORE": "Добро дошли у {{storeName}}! Како могу да вам помогнем данас?",
+    "NEUTRAL": "Здраво! Како могу да вам помогнем данас?"
   },
   "RESUME_GREETING": {
     "1": "Ево ме опет! Хајде да наставимо где смо стали.",
@@ -32,11 +30,6 @@
     "3": "И даље сам ту! Шта смо гледали?",
     "DEFAULT": "Дакле, где смо стали?"
   },
-  "FEEDBACK_TITLE": "Какво је било ваше искуство?",
-  "FEEDBACK_THUMBS_UP": "Добро",
-  "FEEDBACK_THUMBS_DOWN": "Може боље",
-  "FEEDBACK_ERROR": "Слање утиска није успело",
-  "FEEDBACK_SUCCESS": "Хвала на утиску!",
   "ERROR_GENERIC": "Покретање гласовног чета није успело",
   "MOBILE_TAP_AVATAR_TO_START": "Додирните и причајте",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Повезивање...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Искључи глас",
   "CHAT_CALL_START": "Započni glasovni čet",
   "CHAT_CALL_END": "Prekini poziv",
+  "CHAT_VOICE_ON": "Глас укључен",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Говорите или откуцајте поруку",
   "CHAT_LAUNCHER_TITLE": "Започните писани чет",
   "CHAT_NEW_SESSION": "Нова сесија",
   "CHAT_HIDE_PANEL": "Назад на аватар",
@@ -236,5 +231,12 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Овај језик није подржан за гласовни чет."
+  "LANGUAGE_NOT_SUPPORTED": "Овај језик није подржан за гласовни чет.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Pretražite ili pitajte: {{agentName}}",
+    "ASK_BUTTON": "Pitaj: {{agentName}}",
+    "CLOSE": "Zatvori pretragu",
+    "NO_MATCHES": "Nema tačnih poklapanja. Pritisnite Enter i {{agentName}} će to potražiti.",
+    "SEE_ALL": "Prikaži sve rezultate za „{{query}}”"
+  }
 }

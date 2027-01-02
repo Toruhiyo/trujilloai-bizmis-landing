@@ -18,13 +18,11 @@
     "TITLE": "Proof-of-Concept",
     "MESSAGE": "Šis balso pokalbio prototipas skirtas tik idėjai parodyti ir neatspindi galutinės sprendimo ar produkto kokybės. Gali pasitaikyti vėlavimų, klaidų ir kitų nesklandumų.<br/>Pagrindinės galimybės: <strong>Savarankiška naršymo navigacija</strong>, <strong>Teksto paryškinimas</strong> ir <strong>Formų pildymas</strong>."
   },
-  "GREETING": {
-    "1": "Sveiki! Sveiki atvykę į balso pokalbį. Kuo galiu padėti šiandien?",
-    "2": "Labas! Esu čia ir padėsiu, ko tik prireiktų.",
-    "3": "Sveiki! Kuo galėčiau jums šiandien pasitarnauti?",
-    "4": "Sveiki atvykę! Pasakykite, ko ieškote, ir pasistengsiu padėti.",
-    "5": "Balso asistentas jūsų paslaugoms!",
-    "DEFAULT": "Sveiki! Ko norėtumėte šiandien?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Sveiki, aš {{agentName}} iš {{storeName}}. Kuo galiu padėti šiandien?",
+    "AGENT": "Sveiki, aš {{agentName}}. Kuo galiu padėti šiandien?",
+    "STORE": "Sveiki atvykę į {{storeName}}! Kuo galiu padėti šiandien?",
+    "NEUTRAL": "Sveiki! Kuo galiu padėti šiandien?"
   },
   "RESUME_GREETING": {
     "1": "Sveiki, aš grįžau! Tęskime nuo ten, kur baigėme.",
@@ -32,11 +30,6 @@
     "3": "Vis dar čia! Ką mes žiūrėjome?",
     "DEFAULT": "Tai kur mes sustojome?"
   },
-  "FEEDBACK_TITLE": "Kaip sekėsi?",
-  "FEEDBACK_THUMBS_UP": "Gerai",
-  "FEEDBACK_THUMBS_DOWN": "Galėtų būti geriau",
-  "FEEDBACK_ERROR": "Nepavyko išsiųsti atsiliepimo",
-  "FEEDBACK_SUCCESS": "Ačiū už atsiliepimą!",
   "ERROR_GENERIC": "Nepavyko pradėti balso pokalbio",
   "MOBILE_TAP_AVATAR_TO_START": "Palieskite ir kalbėkite",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Jungiamasi...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Išjungti balsą",
   "CHAT_CALL_START": "Pradėti balso pokalbį",
   "CHAT_CALL_END": "Baigti skambutį",
+  "CHAT_VOICE_ON": "Balsas įjungtas",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Kalbėkite arba rašykite žinutę",
   "CHAT_LAUNCHER_TITLE": "Pradėti rašytinį pokalbį",
   "CHAT_NEW_SESSION": "Nauja sesija",
   "CHAT_HIDE_PANEL": "Atgal į avatarą",
@@ -236,5 +231,12 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Ši kalba balso pokalbyje nepalaikoma."
+  "LANGUAGE_NOT_SUPPORTED": "Ši kalba balso pokalbyje nepalaikoma.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Ieškokite arba paklauskite: {{agentName}}",
+    "ASK_BUTTON": "Paklausti: {{agentName}}",
+    "CLOSE": "Uždaryti paiešką",
+    "NO_MATCHES": "Tikslių atitikmenų nėra. Paspauskite Enter ir {{agentName}} paieškos.",
+    "SEE_ALL": "Visi rezultatai pagal „{{query}}“"
+  }
 }

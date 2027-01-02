@@ -18,13 +18,11 @@
     "TITLE": "Bản thử ý tưởng",
     "MESSAGE": "Nguyên mẫu trò chuyện thoại này chỉ nhằm giới thiệu ý tưởng và không phản ánh chất lượng cuối cùng của giải pháp hay sản phẩm. Có thể xảy ra độ trễ, lỗi và các vấn đề khác.<br/>Tính năng chính: <strong>Tự động điều hướng web</strong>, <strong>Đánh dấu văn bản</strong> và <strong>Điền biểu mẫu</strong>."
   },
-  "GREETING": {
-    "1": "Xin chào! Chào mừng bạn đến với trò chuyện thoại. Hôm nay mình giúp gì được cho bạn?",
-    "2": "Chào bạn! Mình ở đây để hỗ trợ bạn bất cứ điều gì bạn cần.",
-    "3": "Xin chào! Hôm nay bạn cần mình hỗ trợ gì ạ?",
-    "4": "Chào mừng bạn! Cứ nói bạn cần gì, mình sẽ cố hết sức giúp bạn.",
-    "5": "Trợ lý giọng nói xin phục vụ! Sẵn sàng giúp bạn đây!",
-    "DEFAULT": "Xin chào! Hôm nay bạn muốn tìm gì?"
+  "FALLBACK_GREETING": {
+    "AGENT_AND_STORE": "Xin chào, mình là {{agentName}} từ {{storeName}}. Hôm nay mình có thể giúp gì cho bạn?",
+    "AGENT": "Xin chào, mình là {{agentName}}. Hôm nay mình có thể giúp gì cho bạn?",
+    "STORE": "Chào mừng bạn đến với {{storeName}}! Hôm nay mình có thể giúp gì cho bạn?",
+    "NEUTRAL": "Xin chào! Hôm nay mình có thể giúp gì cho bạn?"
   },
   "RESUME_GREETING": {
     "1": "Mình quay lại rồi! Mình tiếp tục chỗ đang dở nhé.",
@@ -32,11 +30,6 @@
     "3": "Mình vẫn ở đây! Nãy mình đang xem gì nhỉ?",
     "DEFAULT": "Nào, mình đang nói tới đâu rồi nhỉ?"
   },
-  "FEEDBACK_TITLE": "Trải nghiệm của bạn thế nào?",
-  "FEEDBACK_THUMBS_UP": "Tốt",
-  "FEEDBACK_THUMBS_DOWN": "Cần cải thiện",
-  "FEEDBACK_ERROR": "Không gửi được góp ý",
-  "FEEDBACK_SUCCESS": "Cảm ơn góp ý của bạn!",
   "ERROR_GENERIC": "Không thể bắt đầu trò chuyện thoại",
   "MOBILE_TAP_AVATAR_TO_START": "Chạm để nói",
   "MOBILE_TAP_AVATAR_TO_CANCEL": "Đang kết nối...",
@@ -65,6 +58,8 @@
   "CHAT_VOICE_TOGGLE_OFF": "Tắt giọng nói",
   "CHAT_CALL_START": "Bắt đầu trò chuyện thoại",
   "CHAT_CALL_END": "Kết thúc cuộc gọi",
+  "CHAT_VOICE_ON": "Đang bật giọng nói",
+  "CHAT_VOICE_LIVE_PLACEHOLDER": "Nói, hoặc nhập tin nhắn",
   "CHAT_LAUNCHER_TITLE": "Nhắn tin với trợ lý",
   "CHAT_NEW_SESSION": "Phiên mới",
   "CHAT_HIDE_PANEL": "Quay lại avatar",
@@ -236,5 +231,13 @@
       }
     }
   },
-  "LANGUAGE_NOT_SUPPORTED": "Ngôn ngữ này chưa hỗ trợ trò chuyện thoại."
+  "LANGUAGE_NOT_SUPPORTED": "Ngôn ngữ này chưa hỗ trợ trò chuyện thoại.",
+  "SEARCH_TAKEOVER": {
+    "PLACEHOLDER": "Tìm kiếm hoặc hỏi {{agentName}} bất cứ điều gì",
+    "ASK_BUTTON": "Hỏi {{agentName}}",
+    "CLOSE": "Đóng tìm kiếm",
+    "NO_MATCHES": "Không có kết quả khớp chính xác. Nhấn Enter và {{agentName}} sẽ tìm giúp bạn.",
+    "SEE_ALL": "Xem tất cả kết quả cho “{{query}}”"
+  },
+  "ADMIN_PREVIEW_NOT_CONNECTED": "Từ đây tôi không kết nối được với cửa hàng của bạn. Hãy thử tôi trong Preview."
 }

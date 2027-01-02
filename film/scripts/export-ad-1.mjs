@@ -213,6 +213,8 @@ async function bootPage(browser, options) {
     reducedMotion: 'no-preference',
   });
   const page = await context.newPage();
+  // EXPORT_REQUESTS=<file>: every film asset the page asks for (which pre-recorded clips a cut really uses)
+  if (process.env.EXPORT_REQUESTS) page.on('request', (r) => { const u = new URL(r.url()); if (/\.(mp4|webm|jpe?g|png|webp|glb)$/.test(u.pathname)) fs.appendFileSync(process.env.EXPORT_REQUESTS, `${u.hostname === '127.0.0.1' ? '' : u.hostname}${u.pathname}\n`); });
   page.setDefaultTimeout(Number(process.env.EXPORT_TIMEOUT_MS) || 90000);   // a busy machine needs longer
   await page.goto(filmUrl(options.url, options.cta, options.part), { waitUntil: 'domcontentloaded' });
   if (options.beginFrame) {
