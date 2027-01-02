@@ -111,6 +111,7 @@ if '--clean' in sys.argv:
         return a * (1 - f) + load(files[min(len(files) - 1, max(0, i + 1))], STAMP) * f
     proc.stdin.close(); proc.wait()
     proc = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                             '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',   # untagged, the browser turned the orange yellowish
                              '-c:v', 'libx264', '-crf', '14', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     # --land FRAME --land-affine s,tx,ty --land-box x0,y0,x1,y1 --land-ms 0.26 (px at the --size)
     LAND = sys.argv[sys.argv.index('--land') + 1] if '--land' in sys.argv else None

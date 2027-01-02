@@ -89,7 +89,10 @@ clock); a short probe clip is how an effect gets approved.
 - **The rewind** (`public/promo/rewind/pain-rewind-clean.mp4`) shows the clerk in its first 6 frames. To change only those:
   export the end of the reveal (`--part full --resolution 1920x1080 --frames 1170-1300`, frames kept), then
   `render-vhs-rewind.py <frames> 30 <out> --clean --from 58.3 --to 1.2 --jump 54.8:40.8 --jump-at 0.0735 --scrub 1.3
-  --size 1920x1080 --tail <frames> --tail-anchor 58.3:129 --tail-from 54.8 --patch <the current clip>`.
+  --size 1920x1080 --tail <frames> --tail-anchor 58.3:129 --tail-from 54.8 --patch <v24's clip, from git: e7588497>`.
+- **Sample clips that match the full film** (1080p): `EXPORT_GPU_RASTER=1 EXPORT_SETTLE_SKIPPED=1 ... --frames a-b`. The first
+  paints as the 4K master does (without it the zoomed clerk's card loses tiles in some frames), the second keeps the full film's
+  clock (without it a range runs late). Then `film/scripts/check-torn-frames.py` on the clip and on the last released cut.
 - **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-gestures.sh`, then `reveal-gestures-matte.py` (every film frame of each gesture). Styles for the clerk: `probe-reveal-looks.py`, `?revealAvatar=`, `?revealLook=<json>`.
 
 ## Releasing a cut (vNN)

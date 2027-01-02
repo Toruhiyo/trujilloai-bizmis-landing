@@ -176,7 +176,10 @@ function chromeArgs(scale, heavy, beginFrame) {
   // Quadrant captures stay at device scale 1, then the picture is scaled in CSS.
   // That scaled layer is bigger than the software tile budget, so software raster
   // skips tiles (the "Your" in "Your store" vanished on a white header).
-  if (scale <= 1 && !heavy) args.push('--disable-gpu-rasterization');
+  // EXPORT_GPU_RASTER=1: paint as the 4K master does. At 1080p software raster leaves the zoomed clerk's card unpainted in
+  // some frames (film/scripts/check-torn-frames.py finds them).
+  const gpuRaster = heavy || process.env.EXPORT_GPU_RASTER === '1';
+  if (scale <= 1 && !gpuRaster) args.push('--disable-gpu-rasterization');
   // 4K compositing drops whole tile rows, so the orange field splits and the sea shows through.
   if (scale > 1) args.push('--disable-gpu-compositing');
   // A 4K sea is bigger than Chrome's default tile budget, so tiles are skipped, not slow.
