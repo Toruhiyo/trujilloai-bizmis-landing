@@ -665,6 +665,19 @@ async function useEnglishStorefront(page) {
   ).catch(() => {});
 }
 
+// beat.mount: a store whose theme no longer loads Bizmis still gets its clerk for a quiet take: the live widget with these
+// init options, and no backend behind it (so never with a conversation).
+async function mountWidget(page, { css, ...config }) {
+  if (css) await page.addStyleTag({ content: css });
+  await page.evaluate(() => { const d = document.createElement('div'); d.id = 'bizmis-avatar-embed'; document.body.append(d); });
+  await page.addStyleTag({ url: 'https://cdn.bizmis.ai/widget/avatar-widget-style.css' });
+  await page.addScriptTag({ url: 'https://cdn.bizmis.ai/widget/avatar-widget.js' });
+  await page.evaluate((c) => window.AvatarVoicechat.init({
+    containerId: 'bizmis-avatar-embed', rootUrl: 'https://cdn.bizmis.ai/widget', apiUrl: 'https://127.0.0.1:9', websocketUrl: 'wss://127.0.0.1:9',
+    language: 'en', showTryMeBanner: false, enableAcceptTerms: false, layout: 'card', anchor: 'bottom-right', mobileAnchor: 'bottom-center',
+    mobileAlignment: 'center', themeMode: 'light', themePalette: 'default', autoOpen: false, enableSendingContextUpdateOnUrlChange: false, ...c }), config);
+}
+
 async function prepareWidget(page) {
   await acceptCookies(page);
   await confirmAgeGate(page);
@@ -1403,6 +1416,7 @@ async function recordTake(browser, job, dest) {
       throw new Error(`viewport ${view.width}x${view.height}, wanted ${spec.cssWidth}x${spec.cssHeight}`);
     }
     await acceptCookies(page);
+    if (job.beat.mount) await mountWidget(page, { ...job.beat.mount, ...(spec.mobileWidget ? { isMobile: true } : {}) });
     await prepareWidget(page);
     const warmup = createCollector();
     const warmStarted = Date.now();

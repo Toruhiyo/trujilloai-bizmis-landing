@@ -19,6 +19,7 @@ const which = process.argv[2] || 'all';
 const TALK_FROM0 = new Set(['halcyon-optics', 'kumo-tea', 'sora-ceramics', 'powderline', 'tidewater', 'maison-cacao', 'liora', 'grindline']);   // the tunnel
 const stills = process.argv.includes('--stills');
 const home = true;
+const NO_FLAIR = process.env.REEL_NO_FLAIR === '1';   // Copperleaf: v38 played its clip without the highlight
 const SUF = home ? '-home' : '';
 const FPS = 30;
 const SPEC = {
@@ -49,8 +50,6 @@ for (const b of brands) {
   await page.route('**/*', (r) => {
     const u = new URL(r.request().url());
     if (u.hostname === 'cdn.bizmis.ai' && u.pathname.startsWith('/widget/locales/')) return r.fulfill({ path: `${ROOT}/_shared/widget${u.pathname.slice(7)}` });
-    // Gen 2.0: characters, clothes and accessories come from the CDN, and the hoodie is the film's own (see film/README.md)
-    if (/\/avatars\/v2\/models\/clothes\/(low\/)?hoodie\.glb$/.test(u.pathname)) return r.fulfill({ path: `${ROOT}/../../public/promo/avatars/hoodie.glb`, headers: { 'access-control-allow-origin': '*', 'content-type': 'model/gltf-binary' } });
     if (u.hostname === 'cdn.bizmis.ai' && u.pathname.startsWith('/common/avatars/')) return r.continue();
     if (['localhost', '127.0.0.1'].includes(u.hostname) || /^(data|blob):/.test(u.protocol) || /fonts\.(googleapis|gstatic)\.com/.test(u.hostname)) return r.continue();
     return r.abort();
@@ -63,7 +62,7 @@ for (const b of brands) {
   if (TALK_FROM0.has(b.slug)) await page.evaluate(() => { window.__TALK_FROM0 = true; });   // v35: tunnel stores talk from frame one
   await page.addScriptTag({ path: `${ROOT}/_shared/talk35.js` });   // v35
   const plan = PLAN[b.slug] || {};
-  await page.evaluate((p) => { window.__FLAIR = p.beats || []; if (p.T) window.__T = p.T; }, plan);
+  await page.evaluate((p) => { window.__FLAIR = p.still ? [] : (p.beats || []); if (p.T) window.__T = p.T; }, { ...plan, still: NO_FLAIR });
   await page.addScriptTag({ path: `${ROOT}/_shared/flair36.js` });   // v36
   await page.evaluate(() => window.__clock.freeze());
   const T = await page.evaluate(() => window.__T);

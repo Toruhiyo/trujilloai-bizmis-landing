@@ -54,6 +54,7 @@ export function filmTesterToken(env = process.env, file = TOKEN_FILE) {
   return token;
 }
 
-export function installTesterToken(token, key = TOKEN_STORAGE_KEY) {
+// runs inside the page (addInitScript), where this file's constants don't exist: the key is spelled out
+export function installTesterToken(token, key = 'bizmis_test_token') {
   try { window.sessionStorage.setItem(key, token); } catch { /* about:blank */ }
 }

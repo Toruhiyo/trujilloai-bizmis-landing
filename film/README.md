@@ -70,11 +70,22 @@ clock); a short probe clip is how an effect gets approved.
   2027-01-01) with `film/widget-local.patch` on it: the avatar never drops its resolution when it measures a slow
   machine, which an export always is. To refresh: worktree off the widget's main, `git apply` the patch, `npm ci`,
   `npx vite build`, copy `dist/avatar-widget.js`, `avatar-widget-style.css` and `assets/models/avatar-animations.glb`.
-- **The hoodie** (`public/promo/avatars/hoodie.glb`): the published 2.0 garment with a hood that shows from the front, its
-  edges crossed, and cords out of their eyelets; the film's widget gets it instead of the CDN's (`film-engine.js`,
-  `promoFetch`). Made by `film/avatars/hoodie/make.sh`: `build.py` lays the hood as one strip of cloth (seam, hem,
-  one tip over the other) and sinks the old collar, `pack.py` joins it with weights and shade; `zoom.sh` shows it close. After
-  a change, re-record who wears it in the reveal (`capture-reveal-gestures.sh`: Will and Echo). Goes on every character.
+- **The hoodie** (source: `film/avatars/hoodie/`): the 2.0 garment with a hood that shows from the front. On the CDN since
+  2027-01-02, same file (sha1 8fdad064), so the film takes it from there. Made by `make.sh`: `build.py` lays the hood as one
+  strip of cloth (seam, hem, one tip over the other) and sinks the old collar, `pack.py` joins it with weights and shade;
+  `zoom.sh` shows it close. After a change, publish it from the avatars repo and re-record who wears it.
+- **Gen 2.0 store clips** (2027-01), all without ElevenLabs credits:
+  - the demo stores: `_shared/gen2.js` dresses each clerk and `_shared/widget` links to the film's widget. Serve
+    `film/demo-stores` on :8766, then `node film/demo-stores/_tools/record36.mjs all` writes `reel/gen2` (Copperleaf with
+    `REEL_NO_FLAIR=1`, as v38 played it);
+  - the four talking stores (`reel/gen2h`): v36's takes, same picture, voice and timing, with only the clerk replaced.
+    `composite-hero-clerks.py plan <work>`, `record-hero-clerks.mjs <hero> --out <work>/<hero>` (the store's own widget on
+    a virtual clock, no conversation), `composite-hero-clerks.py compose <work> <hero>`, then encode with the old sound;
+  - the quiet stores: `store-reel-gen2.json` with `PROMO_KIND=ambient`. BuildRight Home's theme no longer loads Bizmis, so
+    its beat mounts the widget itself (`mount`); Viniteca needs `?storehero`;
+  - the sea of cards' stills: `PROMO_STILLS_ONLY=1 PROMO_CLIP_TONE=pitch PROMO_STILL_QUALITY=86 PROMO_STILL_SCALE_DESKTOP=2
+    PROMO_STILL_SCALE_TABLET=2 PROMO_STILL_SCALE_PHONE=3 PROMO_CLIPS_OUT=<dir> node film/scripts/record-promo-clips.mjs`.
+  `EXPORT_REQUESTS=<file>` on an export lists every clip it loads: nothing from `reel/v*` should be on screen.
 - **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-gestures.sh`, then `reveal-gestures-matte.py` (every film frame of each gesture). Styles for the clerk: `probe-reveal-looks.py`, `?revealAvatar=`, `?revealLook=<json>`.
 
 ## Releasing a cut (vNN)

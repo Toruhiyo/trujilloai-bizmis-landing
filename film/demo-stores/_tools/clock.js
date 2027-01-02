@@ -8,7 +8,7 @@
   let live = true;         // before the recorder takes over, time runs real
   const now = () => live ? realNow() - start : virt;
   performance.now = () => start + now();
-  Date.now = () => dateStart + now();
+  Date.now = () => Math.floor(dateStart + now());   // whole ms, as the real one: the live widget makes UUIDv7s from it
   const RealDate = Date;
   // rAF queue
   const realRaf = window.requestAnimationFrame.bind(window);

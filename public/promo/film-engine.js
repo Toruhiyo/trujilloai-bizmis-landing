@@ -2402,13 +2402,6 @@
       eyeColor: over.eyes || null,
     };
   }
-  // the hoodie with a hood you can see (Oriol 2027-01-01): the published one only has it at the back. Until the CDN's is
-  // replaced, the film's widget gets this file for it
-  const promoFetch = window.fetch.bind(window);
-  window.fetch = (input, init) => {
-    const url = typeof input === 'string' ? input : input?.url || String(input);
-    return /\/avatars\/v2\/models\/clothes\/(?:low\/)?hoodie\.glb/.test(url) ? promoFetch('/promo/avatars/hoodie.glb', { signal: init?.signal || input?.signal }) : promoFetch(input, init);
-  };
   // the reveal's clerk (Oriol 2027-01-01: chosen from a carousel of characters; ?revealAvatar=<id> for probes)
   const PROMO_REVEAL_AVATAR = (new URLSearchParams(window.location.search).get('revealAvatar') || 'yusuke').trim().toLowerCase();
   // who goes by before the clerk is chosen, and the two after it (stills and gestures: film/scripts/capture-reveal-cast.sh)
