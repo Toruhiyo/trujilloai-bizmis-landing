@@ -1,3 +1,39 @@
+diff --git a/src/components/3d-avatar/useAvatarFace.ts b/src/components/3d-avatar/useAvatarFace.ts
+index 40c1b62..add5a59 100644
+--- a/src/components/3d-avatar/useAvatarFace.ts
++++ b/src/components/3d-avatar/useAvatarFace.ts
+@@ -186,10 +186,29 @@ export function useAvatarFace(scene: THREE.Object3D | undefined, options: Avatar
+         if (index !== undefined) influences[index] = face.get(key) * (key === "smile" ? 1 - grin : 1);
+       }
+     }
++    // Film only: the film's engine directs this face (weights by morph name, `gaze` in place of the eyes' own).
++    const directed = (window as unknown as { __BIZMIS_FILM_FACE__?: (now: number, canvas: HTMLCanvasElement) => Record<string, number> | null })
++      .__BIZMIS_FILM_FACE__?.(now, gl.domElement);
++    if (directed) {
++      const quiet = Math.max(1 - (mouth.current?.spoken ?? 0) * 1.7, 0);
++      for (const mesh of morphMeshes) {
++        const influences = mesh.morphTargetInfluences!;
++        for (const key of [GRIN_KEY, ...FACE_KEYS]) {
++          const index = mesh.morphTargetDictionary![key];
++          const onMouth = key === GRIN_KEY || key === "smile" || key === "sad";
++          if (index !== undefined) influences[index] = (directed[key] ?? 0) * (onMouth ? quiet : 1);
++        }
++        const open = mesh.morphTargetDictionary!.D;
++        if (directed.open && open !== undefined) influences[open] = Math.max(influences[open], directed.open * quiet);
++      }
++    }
+     if (frame) {
++      const own = directed?.own ?? 1; // how much of the eyes' own gaze (the camera) is kept
++      const x = directed ? face.gaze.x * own + (directed.gazeX ?? 0) : face.gaze.x;
++      const y = directed ? face.gaze.y * own + (directed.gazeY ?? 0) : face.gaze.y;
+       frame.map.offset.set(
+-        frame.baseOffset.x - face.gaze.x * GAZE_TRAVEL.u,
+-        frame.baseOffset.y + face.gaze.y * GAZE_TRAVEL.v,
++        frame.baseOffset.x - clamp(x, -1, 1) * GAZE_TRAVEL.u,
++        frame.baseOffset.y + clamp(y, -1, 1) * GAZE_TRAVEL.v,
+       );
+     }
+   });
 diff --git a/src/components/AvatarVoicechatMain.tsx b/src/components/AvatarVoicechatMain.tsx
 index 018e6a3..808e4e5 100644
 --- a/src/components/AvatarVoicechatMain.tsx

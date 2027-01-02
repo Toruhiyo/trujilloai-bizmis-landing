@@ -2648,6 +2648,49 @@
     return { arm, hide, remountForStore, applyStoreLook, preloadStoreStamps };
   }
 
+  // The clerk's face, directed in his close-ups (Oriol 2027-01-02: "té l'expressió molt fixe"): the toothy resting mouth
+  // holds one smile whatever he does, so in the reveal and the install scene the film writes the whole face, mark by mark.
+  // A face is weights by morph name, plus open (the mouth), gazeX / gazeY (-1..1) and own (how much the eyes keep to the
+  // camera). Each mark eases in from wherever the face is; blinks are planned (none at random). Read on the film's clock.
+  const PROMO_FACES = {
+    calm: { smile: 0.55, browInnerUp: 0.08 },
+    curious: { smile: 0.35, browOuterUpLeft: 0.7, browInnerUp: 0.35, eyeWide: 0.3 },
+    beam: { grin: 1, browOuterUpLeft: 0.75, browOuterUpRight: 0.75, browInnerUp: 0.35, eyeWide: 0.25 },
+    happy: { grin: 1, eyeSquint: 0.3, browOuterUpLeft: 0.3, browOuterUpRight: 0.3 },
+    cheeky: { smile: 1, eyeSquint: 0.3, browOuterUpLeft: 0.85, browDownRight: 0.25 },
+    amazed: { open: 0.6, smile: 0.3, eyeWide: 1, browOuterUpLeft: 1, browOuterUpRight: 1, browInnerUp: 0.5 },
+    effort: { smile: 1, eyeSquint: 0.4, browInnerUp: 0.65, browOuterUpLeft: 0.3, browOuterUpRight: 0.3 },
+    rest: { grin: 1 },
+  };
+  const PROMO_FACE_PROBE = (() => { try { return JSON.parse(new URLSearchParams(window.location.search).get('face') || 'null'); } catch { return null; } })();
+  const promoFace = { marks: [], blinks: [], until: 0 };
+  function directFace(name, { ms = 220, extra = {}, hold = 6000, blink = null } = {}) {
+    const now = performance.now();
+    promoFace.marks.push({ at: now, ms, pose: { own: 1, ...PROMO_FACES[name], ...extra } });
+    promoFace.until = now + hold;
+    (blink == null ? [] : [blink].flat()).forEach((at) => promoFace.blinks.push(now + at));
+  }
+  const releaseFace = (ms = 260) => { if (promoFace.marks.length) directFace('rest', { ms, hold: ms + 60 }); };   // back to the widget's own face
+  function promoFaceAt(now) {
+    if (PROMO_FACE_PROBE) return { own: 1, ...PROMO_FACE_PROBE };
+    if (!promoFace.marks.length) return null;
+    if (now > promoFace.until) { promoFace.marks = []; promoFace.blinks = []; return null; }
+    const out = {};
+    promoFace.marks.forEach((mark, i) => {
+      if (now < mark.at) return;
+      const u = Math.min(1, (now - mark.at) / Math.max(1, mark.ms)); const e = i ? u * u * (3 - 2 * u) : 1;
+      new Set([...Object.keys(out), ...Object.keys(mark.pose)]).forEach((key) => { out[key] = (out[key] || 0) * (1 - e) + (mark.pose[key] || 0) * e; });
+    });
+    const lids = promoFace.blinks.reduce((most, at) => {   // down in 70 ms, shut 40, up in 150
+      const t = now - at; const v = t < 0 || t > 260 ? 0 : (t < 70 ? t / 70 : (t < 110 ? 1 : 1 - (t - 110) / 150));
+      return Math.max(most, v * v * (3 - 2 * v));
+    }, 0);
+    out.eyeBlinkLeft = Math.max(lids, out.eyeBlinkLeft || 0); out.eyeBlinkRight = Math.max(lids, out.eyeBlinkRight || 0);
+    ['eyeSquint', 'eyeWide'].forEach((key) => { out[key] = (out[key] || 0) * (1 - Math.max(out.eyeBlinkLeft, out.eyeBlinkRight)); });
+    return out;
+  }
+  window.__BIZMIS_FILM_FACE__ = (now, canvas) => (canvas?.closest?.('[id="bizmis-avatar-embed"]') ? promoFaceAt(now) : null);
+
   let openingWaveStarted = false;
   let openingWavePlayed = false;
 
@@ -2737,6 +2780,17 @@
   function promoReelFlyerFade(rel, P) {
     const o = rel > -P * 0.15 ? 0 : (rel > -P * 0.55 ? (-P * 0.15 - rel) / (P * 0.4) : Math.min(1, (rel + P * 7) / (P * 2.5)));
     return Math.max(0, o);
+  }
+
+  // How a tunnel card leaves (Oriol 2027-01-02: "molt soptada"). fly: it never fades, its lane opens outwards as it nears
+  // the camera and it goes out by the side of the frame, whole. fade: it dissolves over more than twice the depth, drifting
+  // out a little. rel -> { o, out }: opacity, and how far out of its lane, 0..1. (The light keeps the old, steadier law.)
+  const PROMO_REEL_CARD_EXIT = new URLSearchParams(window.location.search).get('cardExit') || 'fly';
+  function promoReelCardExit(rel, P) {
+    const ramp = (from, to) => { const u = Math.min(1, Math.max(0, (rel / P - from) / (to - from))); return u * u * (3 - 2 * u); };
+    if (PROMO_REEL_CARD_EXIT === 'fade') return { o: 1 - ramp(-0.85, 0.12), out: 0.35 * ramp(-0.8, 0.3) };
+    const u = Math.min(1, Math.max(0, (rel / P + 0.8) / 1.05));
+    return { o: 1, out: u ** 1.8 };
   }
 
   // v35: a brief flair on each demo store's widget as its card lands: the widget's own pixels lift out (a copy of that
@@ -6279,6 +6333,23 @@
       });
     }
 
+    // his face while he is introduced: a glance at his own headline, back to the viewer, a doubt with the narrator's
+    // "Well...", and a wink on "sales agent"
+    revealFaces() {
+      const take = this.revealTake;
+      take.at('salesperson', 'start', -60).then(() => directFace('curious', { ms: 200, extra: { gazeX: -0.75, gazeY: 0.15, own: 0.3 } }));
+      take.at('salesperson', 'end', -40).then(() => directFace('happy', { ms: 220, blink: 60 }));
+      take.at('Well', 'start', 40).then(() => directFace('curious', { ms: 200, extra: { gazeX: -0.35, gazeY: 0.75, own: 0.3 } }));
+      take.at('sales agent', 'start', 20).then(async () => {
+        directFace('cheeky', { ms: 180 });
+        await waitMs(330);
+        directFace('happy', { ms: 90, extra: { eyeBlinkLeft: 1, browOuterUpRight: 0.7 } });
+        await waitMs(260);
+        directFace('beam', { ms: 200, blink: 900 });
+      });
+      take.done.then(() => waitMs(900)).then(() => releaseFace());
+    }
+
     // The clerk is chosen from a cast (Oriol 2027-01-01: "que apareixi com seleccionat entre ... una mica de carrusel";
     // vertical, "que no estiguin congelats al passar"): the characters go by from below, each in the middle of its own
     // gesture, slow down and stop on the chosen one, which is the live avatar all along, already raising its hand.
@@ -6314,6 +6385,8 @@
       host.classList.add('is-casting');
       host.append(box);
       let waving = false;
+      directFace('calm');
+      this.revealFaces();
       tweenStep(PROMO_REVEAL_CAST_MS, (_, u) => {
         const pos = travel(u); const ms = u * PROMO_REVEAL_CAST_MS;
         // the blur a shutter leaves: part of what moves in a frame, the way it moves
@@ -6333,7 +6406,7 @@
           face.ctx.clearRect(0, 0, at.w, at.h);
           face.ctx.drawImage(face.img, (f % at.cols) * at.w, Math.floor(f / at.cols) * at.h, at.w, at.h, 0, 0, at.w, at.h);
         });
-        if (!waving && u > 0.66) { waving = true; armOpeningWave(); }
+        if (!waving && u > 0.66) { waving = true; armOpeningWave(); directFace('beam', { ms: 300 }); }   // it's me!
       }, (u) => u).then(() => {
         embed.style.opacity = ''; embed.style.translate = ''; embed.style.filter = '';
         box.remove();
@@ -9403,6 +9476,7 @@
       }, (u) => 1 - (1 - u) ** 2.4);
       waitMs(110).then(() => {   // v24: once the disc is a pale glow: the clerk comes in opaque fast (never a ghost over the glow)
         st.flashAt = performance.now();
+        directFace('beam', { ms: 200 });
         tweenStep(PROMO_SYNC_RISE_MS, (e, u) => {
           host.style.opacity = clamp01(u * 4).toFixed(3);
           host.style.scale = lerp(0.86, 1, e).toFixed(4);
@@ -9414,6 +9488,9 @@
       await take.at('whole store', 'start', -PROMO_SYNC_FOLD_LEAD_MS);
       await waitMs(Math.max(0, morphAt + PROMO_SYNC_MORPH_MS - 80 - performance.now()));   // the clerk is in first
       const foldAt = performance.now();
+      // his eyes follow the orbs: up at the one side, across to the other
+      directFace('amazed', { ms: 170, extra: { gazeX: -0.8, gazeY: 0.55, own: 0.2 } });
+      waitMs(330).then(() => directFace('amazed', { ms: 130, extra: { gazeX: 0.8, gazeY: 0.55, own: 0.2, open: 0.35 }, blink: 20 }));
       tiles.forEach((tile, i) => {
         const p = PROMO_SYNC_PARTS[i];
         // each orb pops out just on the clerk's side of its own place (never across the clerk)
@@ -9433,9 +9510,12 @@
       await take.at('stays', 'start', -PROMO_SYNC_ABSORB_LEAD_MS);
       await waitMs(Math.max(0, foldAt + 560 - performance.now()));   // never before every orb is out
       promoSfx('sync-flow');
+      directFace('effort', { ms: 200 });   // he takes it all in
       promoSfx('orb-absorb', { index: 0 });   // one charge-up for the whole stream
       await Promise.all(tiles.map((tile, i) => waitMs(i * PROMO_SYNC_ORB_STAGGER_MS).then(() => absorb(i))));
       promoSfx('sync-done');
+      directFace('amazed', { ms: 130, extra: { open: 0.5, grin: 0.4, smile: 0 } });
+      waitMs(420).then(() => directFace('beam', { ms: 220, blink: 30 }));
       tweenStep(1000, (e) => { ring.style.opacity = (0.5 * (1 - e)).toFixed(3); ring.style.scale = lerp(0.7, 2.6, e).toFixed(4); }, promoEaseOut);
 
       // 5. "automatically": a small glass chip writes in under the clerk, its glyph turning
@@ -9445,6 +9525,7 @@
       chip.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-12.9 5.2M4.5 12a7.5 7.5 0 0 1 12.9-5.2"/><path d="M17.6 3.4v3.7h-3.7M6.4 20.6v-3.7h3.7"/></svg><span>Always in sync</span>`;
       scene.appendChild(chip);
       st.chip = chip.querySelector('svg'); st.chipAt = performance.now();
+      waitMs(420).then(() => directFace('happy', { ms: 240, blink: 180 }));
       promoSfx('ui-tick');
       tweenStep(460, (e) => { chip.style.opacity = e.toFixed(3); chip.style.translate = `-50% ${((1 - e) * 1.4).toFixed(3)}cqh`; chip.style.scale = lerp(0.94, 1, e).toFixed(4); }, quintOut);
       await take.at('automatically', 'end', PROMO_SYNC_HOLD_MS);   // v25: on the word's end, not the take's silent tail
@@ -9976,7 +10057,7 @@
         const { w } = dock.size; const sh = w / PROMO_DEVICE_SPEC.desktop.aspect; const bar = PROMO_DEVICE_SPEC.desktop.bar * w;
         const lx = w * (PROMO_REEL_DOCK_AT.x - 0.5); const ly = -dock.size.h / 2 + bar + sh * PROMO_REEL_DOCK_AT.y;
         const th = (dock.rot * Math.PI) / 180;
-        const X = dock.x + lx * Math.cos(th); const Y = dock.y + ly; const Z = dock.z - tun.camZ - lx * Math.sin(th);
+        const X = (dock.px ?? dock.x) + lx * Math.cos(th); const Y = dock.y + ly; const Z = dock.z - tun.camZ - lx * Math.sin(th);
         const k = P / Math.max(1, P - Z);
         return { x: W / 2 + (X - W / 2) * k, y: H / 2 + (Y - H / 2) * k, h: sh * PROMO_REEL_DOCK_AT.h * k };
       } : null;
@@ -9996,9 +10077,13 @@
         tun.camZ = camZ;
         flyers.forEach((f, i) => {
           const rel = f.z - camZ;
-          const o = promoReelFlyerFade(rel, P);   // each card fades well before it would reach the camera
-          f.dev.style.transform = `translate3d(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px, ${rel.toFixed(1)}px) rotateY(${f.rot.toFixed(2)}deg)`;
-          f.dev.style.opacity = Math.max(0, o).toFixed(3);
+          const exit = promoReelCardExit(rel, P); let { o } = exit;
+          // fully out at rel = P / 4, where the camera enlarges it 4/3: from there on it is past the frame's edge
+          f.px = f.x + Math.sign(f.x - W / 2) * exit.out * (W * 0.375 + f.size.w / 2 + W * 0.03 - W * 0.32);
+          if (PROMO_REEL_CARD_EXIT !== 'fade' && rel > P * 0.25) o = 0;
+          f.dev.style.transform = `translate3d(${f.px.toFixed(1)}px, ${f.y.toFixed(1)}px, ${rel.toFixed(1)}px) rotateY(${f.rot.toFixed(2)}deg)`;
+          // (!important: .promo-reel.is-pages .promo-dev forces 1, so up to v38 the fade never showed and the cards popped off)
+          f.dev.style.setProperty('opacity', Math.max(0, o).toFixed(3), 'important');
           f.dev.style.visibility = o <= 0.001 ? 'hidden' : '';
           f.dev.style.zIndex = String(Math.round(rel + 100000));
           if (rel > -P * 0.5 && !f.passed) { f.passed = true; promoSfx('reel-tick', { index: i }); }   // one soft tick as each card passes
