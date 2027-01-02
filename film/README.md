@@ -86,6 +86,10 @@ clock); a short probe clip is how an effect gets approved.
   - the sea of cards' stills: `PROMO_STILLS_ONLY=1 PROMO_CLIP_TONE=pitch PROMO_STILL_QUALITY=86 PROMO_STILL_SCALE_DESKTOP=2
     PROMO_STILL_SCALE_TABLET=2 PROMO_STILL_SCALE_PHONE=3 PROMO_CLIPS_OUT=<dir> node film/scripts/record-promo-clips.mjs`.
   `EXPORT_REQUESTS=<file>` on an export lists every clip it loads: nothing from `reel/v*` should be on screen.
+- **The rewind** (`public/promo/rewind/pain-rewind-clean.mp4`) shows the clerk in its first 6 frames. To change only those:
+  export the end of the reveal (`--part full --resolution 1920x1080 --frames 1170-1300`, frames kept), then
+  `render-vhs-rewind.py <frames> 30 <out> --clean --from 58.3 --to 1.2 --jump 54.8:40.8 --jump-at 0.0735 --scrub 1.3
+  --size 1920x1080 --tail <frames> --tail-anchor 58.3:129 --tail-from 54.8 --patch <the current clip>`.
 - **The reveal's cast** (`public/promo/reveal-cast/`): `film/scripts/capture-reveal-gestures.sh`, then `reveal-gestures-matte.py` (every film frame of each gesture). Styles for the clerk: `probe-reveal-looks.py`, `?revealAvatar=`, `?revealLook=<json>`.
 
 ## Releasing a cut (vNN)

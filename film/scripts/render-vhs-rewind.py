@@ -77,6 +77,13 @@ if '--clean' in sys.argv:
     TA_T, TA_F = [float(v) for v in sys.argv[sys.argv.index('--tail-anchor') + 1].split(':')] if TAIL else (0, 0)
     TAIL_FROM = arg('--tail-from', 1e9)
     STAMP = '--unstamp' in sys.argv   # preview frames carry a burnt-in timecode, bottom left: patch it out
+    # --patch CLIP: keep a finished clip and redo only its frames before the jump (the reveal, with its clerk) from --tail.
+    # The tape past the jump, for the one frame that mixes both, is the clip's own next frame
+    PATCH = sys.argv[sys.argv.index('--patch') + 1] if '--patch' in sys.argv else None
+    if PATCH:
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', PATCH, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
+        patched = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+        n_patch = next(k for k in range(len(patched)) if p_at(k / FPS) >= PJ and p_at((k - 0.6) / FPS) >= PJ)
     cache = {}
     def load(path, unstamp=False):
         if path not in cache:
@@ -91,6 +98,7 @@ if '--clean' in sys.argv:
             cache[path] = np.asarray(im, np.float32)
         return cache[path]
     def frame_t(t):   # blends neighbours when the source fps is coarse
+        if PATCH and t < JUMP[0]: return patched[n_patch].astype(np.float32)
         if tail_files and t >= TAIL_FROM:
             i = min(len(tail_files) - 1, max(0, int(round(TA_F + (t - TA_T) * 30))))
             return load(tail_files[i])
@@ -114,9 +122,11 @@ if '--clean' in sys.argv:
     srng = random.Random(11)
     streaks = [(srng.uniform(0.08, 0.92), srng.uniform(0.18, 0.42), srng.uniform(0, 1), srng.uniform(0.6, 1.0)) for _ in range(9)]
     xs = np.arange(W)[None, :].astype(np.float32)
-    n = int(DUR * FPS)
+    n = len(patched) - 1 if PATCH else int(DUR * FPS)
     for k in range(n + 1):
         c = k / FPS
+        if PATCH and k >= n_patch:
+            proc.stdin.write(patched[k].tobytes()); continue
         t = t_at(c)
         p0 = p_at(c); p1 = p_at(c - 0.6 / FPS) if c > 0 else p0     # what a 216° shutter sweeps (in tape progress)
         span = abs(warp(p1) - t) if not (JUMP and (p0 >= PJ) != (p1 >= PJ)) else abs(p0 - p1) * (JUMP[1] - T0) / (1 - PJ)
@@ -131,7 +141,7 @@ if '--clean' in sys.argv:
                 f = frame_t(warp(p0 + (p1 - p0) * j / taps))
                 acc = f * w if acc is None else acc + f * w; wsum += w
             img = acc / wsum
-        if speed > 0.05:
+        if speed > 0.05 and not (PATCH and p0 >= PJ):   # the clip's own frames already have it
             d = int(round(2.0 * speed * W / 1920))
             if d: img[:, d:, 0] = img[:, :-d, 0].copy(); img[:, :-d, 2] = img[:, d:, 2].copy()   # no wrap-around at the edges
             for (y, length, phase, a) in streaks:   # soft white speed lines racing right to left
