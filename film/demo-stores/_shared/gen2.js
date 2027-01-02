@@ -1,5 +1,7 @@
 // Each demo store's Gen 2.0 clerk, as the widget's init fields. The character is the store's old one (Adrian and Mia have
 // no 2.0 version: Omar at Northpeak, Carmen at Liora, Leila at Atelier Noor), in clothes that suit what it sells.
+// The stores that speak in the run wear a character that fits their voice (Oriol 2027-01-02): Kettle & Crow is a young man,
+// Copperleaf a man in his forties; no speaking store repeats a character.
 // 'shop' = the store's colour; the chest, where the logo goes, always wears it.
 (() => {
   const MODELS = 'https://cdn.bizmis.ai/common/avatars/v2/models/';
@@ -27,21 +29,21 @@
     'maison-cacao': ['marc', 'apron', ['glasses-half']],
     'liora': ['carmen', 'blazer', ['studs-gold']],
     'grindline': ['yusuke', 'hoodie', ['hoop-and-stud']],
-    'kettle-and-crow': ['kiran', 'apron', ['studs-gold']],
+    'kettle-and-crow': ['teo', 'apron'],
     'northpeak': ['omar', 'polo'],
     'saltline': ['echo', 'hoodie', ['headphones-neck']],
-    'ridgeline-supply': ['teo', 'bomber'],
+    'ridgeline-supply': ['kiran', 'bomber', ['studs-gold']],
     'nest-and-nook': ['luca', 'cardigan'],
     'atelier-noor': ['leila', 'polo', ['hoops-gold']],
     'little-timber': ['will', 'raglan', ['stud-one']],
-    'inkwell': ['matt', 'vest'],
+    'inkwell': ['zuri', 'cardigan', ['hoops-gold']],
     'leaf-and-loam': ['yue', 'apron'],
     'spokehaus': ['victor', 'bomber', ['studs-silver']],
     'juniper-linen': ['amber', 'raglan'],
     'tonewood': ['marc', 'turtleneck', ['glasses-half']],
     'fetch-and-fern': ['kiran', 'polo', ['studs-gold']],
     'petal-and-post': ['yusuke', 'apron', ['hoop-and-stud']],
-    'copperleaf': ['marc', 'apron', ['glasses-half']],
+    'copperleaf': ['matt', 'apron'],
   };
   window.__gen2 = (S) => {
     const [id, clothes, accessories = []] = STORES[S.slug];

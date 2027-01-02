@@ -1,7 +1,7 @@
 // Records each demo store as a deterministic frame sequence (virtual clock), then encodes H.264.
 // v35: _shared/talk35.js makes the agent visibly talk over the loop (same 3.2 s, so the film's timing never moves).
-// v36: _shared/flair36.js draws the widget highlight natively, on the beats in _plan/flair36.json ({slug: {T, beats}}):
-// each clip may run longer than 3.2 s so the film can start it where its highlight lands on the card's own moment.
+// The page is recorded clean; film/scripts/highlight.py then draws the widget highlight on the frames, on the beats in
+// _plan/flair36.json ({slug: {T, beats}}) (2027-01: the native one of v36 missed the widget's own outline). Each clip may run longer than 3.2 s so the film can start it where its highlight lands on the card's own moment.
 // Gen 2.0 (2027-01): _shared/gen2.js dresses each store's clerk; clips go to reel/gen2.
 // node film/demo-stores/_tools/record36.mjs [slug,slug|all] [--stills]   (serve film/demo-stores on :8766 first)
 import { chromium } from '/Users/toruhiyo/Projects/Bizmis/trujilloai-bizmis-landing/node_modules/playwright/index.mjs';
@@ -19,7 +19,6 @@ const which = process.argv[2] || 'all';
 const TALK_FROM0 = new Set(['halcyon-optics', 'kumo-tea', 'sora-ceramics', 'powderline', 'tidewater', 'maison-cacao', 'liora', 'grindline']);   // the tunnel
 const stills = process.argv.includes('--stills');
 const home = true;
-const NO_FLAIR = process.env.REEL_NO_FLAIR === '1';   // Copperleaf: v38 played its clip without the highlight
 const SUF = home ? '-home' : '';
 const FPS = 30;
 const SPEC = {
@@ -32,6 +31,7 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true, args:
 for (const b of brands) {
   if (which !== 'all' && !which.split(',').includes(b.slug)) continue;
   const s = SPEC[b.device];
+  if (process.argv.includes('--encode-only')) { encode(b, s, `${ROOT}/_frames/${b.slug}${SUF}-gen2`); continue; }
   const ctx = await browser.newContext({ viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr, isMobile: b.device === 'phone', hasTouch: b.device !== 'desktop' });
   await ctx.addInitScript({ path: `${ROOT}/_tools/clock.js` });
   // v35: remember every mesh three.js gives blend shapes to (the avatar's face), so talk35.js can drive its mouth
@@ -62,8 +62,7 @@ for (const b of brands) {
   if (TALK_FROM0.has(b.slug)) await page.evaluate(() => { window.__TALK_FROM0 = true; });   // v35: tunnel stores talk from frame one
   await page.addScriptTag({ path: `${ROOT}/_shared/talk35.js` });   // v35
   const plan = PLAN[b.slug] || {};
-  await page.evaluate((p) => { window.__FLAIR = p.still ? [] : (p.beats || []); if (p.T) window.__T = p.T; }, { ...plan, still: NO_FLAIR });
-  await page.addScriptTag({ path: `${ROOT}/_shared/flair36.js` });   // v36
+  await page.evaluate((T) => { if (T) window.__T = T; }, plan.T);
   await page.evaluate(() => window.__clock.freeze());
   const T = await page.evaluate(() => window.__T);
   const n = Math.round(T * FPS);
@@ -71,6 +70,17 @@ for (const b of brands) {
   fs.rmSync(dir, { recursive: true, force: true });   // (the recorder's own scratch frames)
   fs.mkdirSync(dir, { recursive: true });
   const t0 = Date.now();
+  // where the widget sits and its real corners, in the frames' pixels: highlight.py draws the highlight on that outline
+  const geo = await page.evaluate((dpr) => {
+    const roots = ['#bizmis-avatar-embed', '.bizmis-viewport-portal-root'];
+    const find = (q) => [...document.querySelectorAll(roots.map((r) => `${r} ${q}`).join(', '))].filter((n) => n.getBoundingClientRect().width > 0);
+    const card = find('[class*="group/card"]')[0];
+    const bar = find('.backdrop-blur-xl').find((g) => g.classList.contains('absolute') && g.getBoundingClientRect().height > 30 && g.getBoundingClientRect().height < 200);
+    const node = card || bar; const r = node.getBoundingClientRect();
+    return { box: [r.left, r.top, r.right, r.bottom].map((v) => v * dpr), radius: parseFloat(getComputedStyle(node).borderTopLeftRadius) * (r.width / node.offsetWidth) * dpr,
+      kind: card ? 'card' : 'bar', color: window.__STORE?.theme || '#F9A353', screen: [innerWidth * dpr, innerHeight * dpr] };
+  }, s.dpr);
+  fs.writeFileSync(`${dir}/highlight.json`, JSON.stringify({ ...geo, fps: FPS, beats: plan.beats || [] }));
   const picks = stills ? [44, 46, 50, 57, 64, ...(plan.beats || []).flatMap((x) => [Math.round(x.at * FPS), Math.round((x.at + x.ms / 2000) * FPS)]), 0, n - 1] : null;
   for (let i = 0; i < n; i++) {
     await page.evaluate((t) => window.__frame(t), i / FPS);
@@ -82,10 +92,14 @@ for (const b of brands) {
   console.log(b.slug, b.device, `${n} frames`, `${Math.round((Date.now() - t0) / 1000)}s`, errors.length ? `errors: ${errors.join(' | ')}` : '');
   await ctx.close();
   if (stills) continue;
+  encode(b, s, dir);
+}
+function encode(b, s, dir) {
   fs.mkdirSync(OUT, { recursive: true });
+  execFileSync('uv', ['run', '-q', '--with', 'pillow', '--with', 'numpy', 'python', new URL('../../scripts/highlight.py', import.meta.url).pathname, dir], { stdio: 'inherit' });   // -> dir/hl
   const [ow, oh] = s.out;
   const mp4 = `${OUT}/${b.slug}-${b.device}${SUF}.mp4`;
-  const enc = (crf) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', `${dir}/f%03d.jpg`,
+  const enc = (crf) => execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', `${dir}/hl/f%03d.jpg`,
     '-vf', `scale=${ow}:${oh}:flags=lanczos:out_range=tv,format=yuv420p`, '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf),
     '-profile:v', 'high', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-an', mp4]);
   let crf = 20; enc(crf);

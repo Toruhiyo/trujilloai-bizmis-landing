@@ -1468,6 +1468,17 @@ async function recordTake(browser, job, dest) {
       await sleep(1200);
       await capture.stop();
       fs.mkdirSync(OUT_DIR, { recursive: true });
+      if (job.beat.highlight) {   // where highlight.py draws it, in the clip's pixels
+        const geo = await page.evaluate((k) => {
+          const find = (q) => [...document.querySelectorAll(['#bizmis-avatar-embed', '.bizmis-viewport-portal-root'].map((r) => `${r} ${q}`).join(', '))].filter((n) => n.getBoundingClientRect().width > 0);
+          const card = find('[class*="group/card"]')[0];
+          const node = card || find('.backdrop-blur-xl').find((g) => g.classList.contains('absolute') && g.getBoundingClientRect().height > 30 && g.getBoundingClientRect().height < 220);
+          const r = node.getBoundingClientRect();
+          return { box: [r.left, r.top, r.right, r.bottom].map((v) => v * k), radius: parseFloat(getComputedStyle(node).borderTopLeftRadius) * (r.width / node.offsetWidth) * k, kind: card ? 'card' : 'bar' };
+        }, spec.masterWidth / spec.cssWidth);
+        const { color, ...beat } = job.beat.highlight;
+        fs.writeFileSync(dest.replace('.recording-', '').replace(/\.mp4$/, '.highlight.json'), JSON.stringify({ ...geo, color, screen: [spec.masterWidth, spec.masterHeight], fps: 30, beats: [beat] }));
+      }
       await encode(capture.frames, audioChunks, spec, pace, framesDir, dest);
       const info = await probe(dest);
       return { ok: true, file: fileName(job), duration: info.duration, width: info.width, height: info.height };

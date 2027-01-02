@@ -1,5 +1,5 @@
 {
- "_note": "Gen 2.0 (2027-01): the v36 takes again with each store's live 2.0 clerk. The ambient takes have no highlight: v38 played the older clips, which had none.",
+ "_note": "Gen 2.0 (2027-01): the v36 takes again with 2.0 clerks. The speaking stores wear a character that fits their voice (Oriol 2027-01-02): BuildRight Carmen, Apricot Amber (widget: only in the take, never in the store's settings). 'highlight': drawn afterwards by highlight.py.",
  "devices": {
   "desktop": {
    "cssWidth": 1440,
@@ -200,9 +200,12 @@
    "seconds": 9,
    "scroll": 700,
    "mount": {
-    "avatarModelUrl": "https://cdn.bizmis.ai/common/avatars/v2/models/omar.glb?v=1",
+    "avatarModelUrl": "https://cdn.bizmis.ai/common/avatars/v2/models/carmen.glb?v=1",
     "clothes": "apron",
-    "accessories": [],
+    "accessories": [
+     "glasses-gold",
+     "studs-gold"
+    ],
     "restingMouth": "teeth",
     "avatarQuality": "high",
     "themeColor": "#A7C957",
@@ -212,6 +215,11 @@
      "LOWERBODY_Pants": "#1F2A37"
     },
     "css": ".bizmis-mobile-lite-chat{zoom:1.35}"
+   },
+   "highlight": {
+    "color": "#7FA32E",
+    "at": 1.4,
+    "ms": 900
    }
   },
   {
@@ -222,7 +230,26 @@
     "phone"
    ],
    "seconds": 9,
-   "scroll": 560
+   "scroll": 560,
+   "widget": {
+    "avatarModelUrl": "https://cdn.bizmis.ai/common/avatars/v2/models/amber.glb?v=1",
+    "clothes": "polo",
+    "accessories": [
+     "glasses-round"
+    ],
+    "restingMouth": "teeth",
+    "avatarQuality": "high",
+    "avatarMeshColors": {
+     "UPPERBODY_Shirt": "#F59E8B",
+     "UPPERBODY_Shirt_Collar": "#F59E8B",
+     "LOWERBODY_Pants": "#1F2A37"
+    }
+   },
+   "highlight": {
+    "color": "#E9765F",
+    "at": 1.45,
+    "ms": 800
+   }
   },
   {
    "slug": "viniteca-marti",
@@ -233,7 +260,12 @@
    ],
    "seconds": 9,
    "scroll": 600,
-   "startPath": "/en?storehero"
+   "startPath": "/en?storehero",
+   "highlight": {
+    "color": "#E3B94F",
+    "at": 1.5,
+    "ms": 750
+   }
   }
  ]
 }

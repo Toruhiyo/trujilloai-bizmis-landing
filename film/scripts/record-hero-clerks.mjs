@@ -18,9 +18,12 @@ const DEV = {
   desktop: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 4 / 3 },
 };
 const titles = (list) => `/search?q=${encodeURIComponent(list.map((t) => `(title:"${t}")`).join(' OR '))}&type=product&nobar=1`;
+// Oriol 2027-01-02: each speaking store shows a different character, one that fits its voice (Yue stays at Gaming gear)
+const ZURI = { avatarModelUrl: `${V2}zuri.glb?v=1`, clothes: 'raglan', accessories: ['hoops-gold'],
+  avatarMeshColors: { UPPERBODY_Shirt: '#FFD51C', UPPERBODY_Tee: '#F7F6F4', HEAD_Hat: '#FFD51C', LOWERBODY_Pants: '#1F2A37' } };
 const HEROES = {
-  fashion: { host: '12-weather-outfitters', dev: 'phone', color: '#F2C94C', path: '/', init: {} },
-  'fashion-results': { host: '12-weather-outfitters', dev: 'phone', color: '#F2C94C', init: {},
+  fashion: { host: '12-weather-outfitters', dev: 'phone', color: '#F2C94C', path: '/', init: ZURI },
+  'fashion-results': { host: '12-weather-outfitters', dev: 'phone', color: '#F2C94C', init: ZURI,
     path: titles(['Navy City Rain Coat', 'Sand City Rain Coat', 'Slate Rain Trench', 'Navy Rain Trench', 'Graphite City Shell Jacket', 'Moss City Shell Jacket']) },
   gaming: { host: 'pulse-forge-2', dev: 'phone', color: '#A855F7', path: '/products/pulseforge-studio-mic-xlr-usb-black',
     init: { avatarModelUrl: `${V2}yue.glb?v=1`, accessories: [] } },
